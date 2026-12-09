@@ -31,7 +31,7 @@ knitr::include_graphics("./DiagramMetod.png")
 ```
 
 Optymistyczną informacją jest, że metod (oznaczonych krojem pogrubionym na diagramie), 
-które omawiamy dalej w rozdziale, jest raptem siedem, czyli niedużo.
+które omawiamy dalej w rozdziale, jest raptem dziewięć, czyli niedużo.
 
 
 
@@ -448,7 +448,7 @@ Współczynnik $\phi$
 
 Współczynnik $\phi$ (grecka litera fi) jest miarą 
 określącą siłę zależności dwóch zmiennych binarnych
-czyli sosujemy go dla tabel postaci $2\times2$.
+czyli stosujemy go dla tabel postaci $2\times2$.
 Współczynnik ten jest liczony następująco:
 
 \begin{align}
@@ -458,14 +458,15 @@ Współczynnik ten jest liczony następująco:
 gdzie: $\chi^2$ -- wartość statystyki chi-kwadrat, a
 $N$ -- liczba obserwacji.
 
-Wartość współczynnika $\phi$ mieści się w przedziale $<0; 1>$.
+Wartość współczynnika $\phi$ mieści się w przedziale $[0; 1]$.
 Im wartość ta jest bliższa 0, tym siła związku pomiędzy badanymi cechami jest mniejsza,
 a im bliższa wartości 1 tym większa.
 
 Istotność statystyczną współczynnika $\phi$ sprawdzamy pośrednio,
 za pomocą testu chi-kwadrat Pearsona.
 
-Przykładowo dla 279 narciarzy Paulinga wartość $\phi$ wyniosła `r phi_skiers`,
+Przykładowo dla 279 narciarzy Paulinga wartość $\phi$ 
+wyniosła `r round(phi_skiers, 2)`,
 co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.
 
 Współczynnik $V$-Cramera
@@ -480,7 +481,7 @@ V=\sqrt{\frac{\chi^2}{n(m -1)}},
 gdzie: wartość$\chi^2$ -- wartość statystyki chi-kwadrat,
 $N$ -- liczba obserwacji, $m$ -- jest mniejszą z dwóch wartości $r$ i $c$.
 
-Wartość współczynnika $V$ mieści się w przedziale $<0; 1>$. Im wartość
+Wartość współczynnika $V$ mieści się w przedziale $[0; 1]$. Im wartość
 ta jest bliższa 0, tym siła związku pomiędzy badanymi cechami jest
 mniejsza, a im bliższa +1, tym siła badanego związku jest
 większa. 
@@ -488,7 +489,8 @@ większa.
 Istotność statystyczną współczynnika $V$ sprawdzamy pośrednio,
 za pomocą testu chi-kwadrat Pearsona.
 
-Przykładowo dla zależności między paleniem a SES wartość $V$ wyniosła `r V_coeff`,
+Przykładowo dla zależności między paleniem a SES 
+wartość $V$ wyniosła `r round(V_coeff,2)`,
 co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.
 
 
@@ -2063,18 +2065,22 @@ to prawdopodobieństwo wynosi `r sprintf ("%e", rsm.p)`
 
 ## Podsumowanie
 
-Przedstawiono 7 następujących metod ustalania zależności między zmiennymi:
+Przedstawiono 9 następujących metod ustalania zależności między zmiennymi:
 
 1. Wykres rozrzutu.
 
-2. Tablica wielodzielna i test chi-kwadrat.
+2. Tablica wielodzielna (korelacyjna) i test chi-kwadrat.
 
-3. Współczynnik korelacji liniowej Pearsona.
+3. Współczynnik $\phi$.
 
-4. Współczynnik korelacji Spearmana.
+4. Współczynnik $V$.
 
-5. Regresja liniowa.
+5. Współczynnik korelacji liniowej Pearsona.
 
-6. Regresja logistyczna.
+6. Współczynnik korelacji Spearmana.
 
-7. Testy $t$ Welcha, U Manna-Whitneya, ANOVA albo test Kruskala-Wallisa.
+7. Regresja liniowa.
+
+8. Regresja logistyczna.
+
+9. Testy $t$ Welcha, U Manna-Whitneya, ANOVA albo test Kruskala-Wallisa.
