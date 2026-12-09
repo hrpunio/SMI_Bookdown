@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.12.0 (TeX Live 2020/Debian)  (format=lualatex 2024.2.25)  18 SEP 2024 12:19
+This is LuaHBTeX, Version 1.12.0 (TeX Live 2020/Debian)  (format=lualatex 2024.2.25)  14 DEC 2024 16:08
  restricted system commands enabled.
 **_main.tex
 (./_main.tex
@@ -387,6 +387,9 @@ Package graphics Info: Driver file: luatex.def on input line 105.
 \Gin@req@height=\dimen171
 \Gin@req@width=\dimen172
 )
+(/usr/share/texlive/texmf-dist/tex/latex/tools/indentfirst.sty
+Package: indentfirst 1995/11/23 v1.03 Indent first paragraph (DPC)
+)
 (/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
@@ -496,21 +499,36 @@ braces):
 >  {polish/localnumeral}  =>  {polyglossia@C@localnumeral}
 >  {polish/Localnumeral}  =>  {polyglossia@C@localnumeral}.
 Module polyglossia Info: Language data for polish
-(polyglossia)            loader	loadhyph-pl.tex
+(polyglossia)            patterns	hyph-pl.pat.txt
+(polyglossia)            lefthyphenmin	2
 (polyglossia)            righthyphenmin	2
 (polyglossia)            hyphenation	hyph-pl.hyp.txt
-(polyglossia)            lefthyphenmin	2
-(polyglossia)            patterns	hyph-pl.pat.txt
-(polyglossia)            synonyms	 on input line 9
+(polyglossia)            synonyms	
+(polyglossia)            loader	loadhyph-pl.tex on input line 9
 Module polyglossia Info: Language polish was not yet loaded; created with id 2 o
 n input line 9
 )
 Package polyglossia Info: Default language is polish.
+Package polyglossia Info: Default language is polish.
+
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2021/01/04 v4.0 Extensive control of page headers and footers
+\f@nch@headwidth=\skip62
+\f@nch@O@elh=\skip63
+\f@nch@O@erh=\skip64
+\f@nch@O@olh=\skip65
+\f@nch@O@orh=\skip66
+\f@nch@O@elf=\skip67
+\f@nch@O@erf=\skip68
+\f@nch@O@olf=\skip69
+\f@nch@O@orf=\skip70
+)
 luaotfload | cache : Lookup cache loaded from /home/tomek/.texlive2020/texmf-var
 /luatex-cache/generic/names/luaotfload-lookup-cache.luc.
 
 Package fontspec Info: Font family 'Cambria(0)' created for font 'Cambria'
-(fontspec)             with options [Renderer=Harfbuzz,Ligatures=TeX,Scale=1].
+(fontspec)             with options
+(fontspec)             [Renderer=Harfbuzz,Ligatures=TeX,Scale=1,Ligatures=TeX].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
@@ -542,39 +560,44 @@ tlig;+smcp;"
 
 
 Package fontspec Info: Font family 'Cambria(1)' created for font 'Cambria'
-(fontspec)             with options [Renderer=Harfbuzz,Renderer=Basic].
+(fontspec)             with options
+(fontspec)             [Renderer=Harfbuzz,Renderer=Basic,Ligatures=TeX].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"Cambria:mode=base;script=latn;language=dflt;"
+(fontspec)             <->"Cambria:mode=base;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
-(fontspec)             <->"Cambria:mode=base;script=latn;language=dflt;+smcp;"
+(fontspec)             <->"Cambria:mode=base;script=latn;language=dflt;+tlig;+sm
+cp;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"Cambria/B:mode=base;script=latn;language=dflt;"
+(fontspec)             <->"Cambria/B:mode=base;script=latn;language=dflt;+tlig;"
+
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
-(fontspec)             <->"Cambria/B:mode=base;script=latn;language=dflt;+smcp;"
-
+(fontspec)             <->"Cambria/B:mode=base;script=latn;language=dflt;+tlig;+
+smcp;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"Cambria/I:mode=base;script=latn;language=dflt;"
-(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
-(fontspec)             <->"Cambria/I:mode=base;script=latn;language=dflt;+smcp;"
+(fontspec)             <->"Cambria/I:mode=base;script=latn;language=dflt;+tlig;"
 
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"Cambria/I:mode=base;script=latn;language=dflt;+tlig;+
+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->"Cambria/BI:mode=base;script=latn;language=dflt;"
-(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
-(fontspec)             <->"Cambria/BI:mode=base;script=latn;language=dflt;+smcp;
+(fontspec)             <->"Cambria/BI:mode=base;script=latn;language=dflt;+tlig;
 "
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"Cambria/BI:mode=base;script=latn;language=dflt;+tlig;
++smcp;"
 
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/Cambria(1)/m/n on input line 75.
+(Font)                  OT1/lmr/m/n --> TU/Cambria(1)/m/n on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> TU/Cambria(1)/m/it on input line 75.
+(Font)                  OT1/lmr/m/it --> TU/Cambria(1)/m/it on input line 99.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> TU/Cambria(1)/b/n on input line 75.
+(Font)                  OT1/lmr/bx/n --> TU/Cambria(1)/b/n on input line 99.
 LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 75.
+(Font)              scaled to size 10.0pt on input line 99.
 
 Package fontspec Info: Could not resolve font "CambriaMath/B" (it probably
 (fontspec)             doesn't exist).
@@ -623,14 +646,15 @@ briaMath:mode=base;script=math;language=dflt;+ssty=1;"
 (fontspec)             \__um_luatex_copy_fontdimens: 
 
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 77.
+(Font)              `operators' in the math version `normal' on input line 103.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/CambriaMath(1)/m/n on input line 77.
-LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 77.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> TU/CambriaMath(1)/b/n on input line 77.
+(Font)                  OT1/lmr/m/n --> TU/CambriaMath(1)/m/n on input line 103.
 
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 103.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/lmr/bx/n --> TU/CambriaMath(1)/b/n on input line 103
+.
 
 Package fontspec Info: CambriaMath scale = 1.0001.
 
@@ -691,15 +715,15 @@ age=dflt;"<6.65-8.65>s*[1.0001]"CambriaMath:mode=base;script=math;language=dflt;
 (fontspec)             \fontdimen 21\font =0pt\relax 
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 77.
+(Font)              `symbols' in the math version `normal' on input line 103.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
-(Font)                  OMS/lmsy/m/n --> TU/CambriaMath(2)/m/n on input line 77.
-
+(Font)                  OMS/lmsy/m/n --> TU/CambriaMath(2)/m/n on input line 103
+.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 77.
+(Font)              `symbols' in the math version `bold' on input line 103.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
-(Font)                  OMS/lmsy/b/n --> TU/CambriaMath(2)/b/n on input line 77.
-
+(Font)                  OMS/lmsy/b/n --> TU/CambriaMath(2)/b/n on input line 103
+.
 
 Package fontspec Info: CambriaMath scale = 0.9999.
 
@@ -748,44 +772,119 @@ age=dflt;"<6.65-8.65>s*[0.9999]"CambriaMath:mode=base;script=math;language=dflt;
 (fontspec)             \fontdimen 13\font =0pt\relax 
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `normal' on input line 77
-.
+(Font)              `largesymbols' in the math version `normal' on input line 10
+3.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
-(Font)                  OMX/lmex/m/n --> TU/CambriaMath(3)/m/n on input line 77.
-
-LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 77.
-LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
-(Font)                  OMX/lmex/m/n --> TU/CambriaMath(3)/b/n on input line 77.
-
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 77
+(Font)                  OMX/lmex/m/n --> TU/CambriaMath(3)/m/n on input line 103
 .
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 103.
+
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/lmex/m/n --> TU/CambriaMath(3)/b/n on input line 103
+.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 10
+3.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/CambriaMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 77.
+(Font)              scaled to size 10.00107pt on input line 103.
 LaTeX Font Info:    Font shape `TU/CambriaMath(2)/m/n' will be
-(Font)              scaled to size 7.30078pt on input line 77.
+(Font)              scaled to size 7.30078pt on input line 103.
 LaTeX Font Info:    Font shape `TU/CambriaMath(2)/m/n' will be
-(Font)              scaled to size 6.00064pt on input line 77.
+(Font)              scaled to size 6.00064pt on input line 103.
 LaTeX Font Info:    Font shape `TU/CambriaMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 77.
+(Font)              scaled to size 9.99893pt on input line 103.
 LaTeX Font Info:    Font shape `TU/CambriaMath(3)/m/n' will be
-(Font)              scaled to size 7.29921pt on input line 77.
+(Font)              scaled to size 7.29921pt on input line 103.
 LaTeX Font Info:    Font shape `TU/CambriaMath(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 77.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 77.
+(Font)              scaled to size 5.99936pt on input line 103.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 103.
+
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 77.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 103.
+
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+
+Package fontspec Info: Font family 'RobotoCondensed(0)' created for font
+(fontspec)             'Roboto Condensed' with options
+(fontspec)             [Renderer=Harfbuzz,Ligatures=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed:mode=harf;script=latn;language=dflt;+
+tlig;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed:mode=harf;script=latn;language=dflt;+
+tlig;+smcp;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/B:mode=harf;script=latn;language=dflt
+;+tlig;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/B:mode=harf;script=latn;language=dflt
+;+tlig;+smcp;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/I:mode=harf;script=latn;language=dflt
+;+tlig;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/I:mode=harf;script=latn;language=dflt
+;+tlig;+smcp;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/BI:mode=harf;script=latn;language=dfl
+t;+tlig;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/BI:mode=harf;script=latn;language=dfl
+t;+tlig;+smcp;"
+
+
+Package fontspec Info: Font family 'RobotoCondensed(1)' created for font
+(fontspec)             'Roboto Condensed' with options
+(fontspec)             [Renderer=Harfbuzz,Renderer=Basic].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed:mode=base;script=latn;language=dflt;"
+
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed:mode=base;script=latn;language=dflt;+
+smcp;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/B:mode=base;script=latn;language=dflt
+;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/B:mode=base;script=latn;language=dflt
+;+smcp;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/I:mode=base;script=latn;language=dflt
+;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/I:mode=base;script=latn;language=dflt
+;+smcp;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/BI:mode=base;script=latn;language=dfl
+t;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"RobotoCondensed/BI:mode=base;script=latn;language=dfl
+t;+smcp;"
+
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/lmss/m/n --> TU/RobotoCondensed(1)/m/n on input line
+ 105.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/lmss/bx/n --> TU/RobotoCondensed(1)/b/n on input lin
+e 105.
 \c@theorem=\count295
 
 (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
@@ -1197,8 +1296,8 @@ Package: selnolig 2015/10/26
 Inserting `Suppress ligatures selectively' at position 1 in `ligaturing'.) (/us
 r/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
-\bibhang=\skip62
-\bibsep=\skip63
+\bibhang=\skip71
+\bibsep=\skip72
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count333
 )
@@ -1313,7 +1412,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 6.
 )
-\Hy@SectionHShift=\skip64
+\Hy@SectionHShift=\skip73
 )
 (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2020-11-06 v1.29 bookmark driver for pdfTeX (HO)
@@ -1321,49 +1420,41 @@ File: bkm-pdftex.def 2020-11-06 v1.29 bookmark driver for pdfTeX (HO)
 ))
 (/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2020/12/30 v 0.09a modify URL breaks
-) (./_main.aux
-LaTeX Info: Redefining \rmfamily on input line 21.
-LaTeX Info: Redefining \sffamily on input line 21.
-LaTeX Info: Redefining \ttfamily on input line 21.
-)
+) (./_main.aux)
 \openout1 = _main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 213.
-LaTeX Font Info:    ... okay on input line 213.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 213.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> TU/lmss/b/n on input line 213.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 323.
+LaTeX Font Info:    ... okay on input line 323.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 213.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 323.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/b/n on input line 213.
-LaTeX Info: Redefining \microtypecontext on input line 213.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/b/n on input line 323.
+LaTeX Info: Redefining \microtypecontext on input line 323.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 213.
+LaTeX Info: Redefining \showhyphens on input line 323.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
@@ -1429,7 +1520,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 \c@lstlisting=\count351
-Package hyperref Info: Link coloring OFF on input line 213.
+Package hyperref Info: Link coloring OFF on input line 323.
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2019/09/16 v2.46 Cross-referencing by name of section
 
@@ -1441,1066 +1532,38 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count352
 )
-LaTeX Info: Redefining \ref on input line 213.
-LaTeX Info: Redefining \pageref on input line 213.
-LaTeX Info: Redefining \nameref on input line 213.
-<Cover_02.png, id=43, 476.982pt x 653.3208pt>
-File: Cover_02.png Graphic file (type png)
-<use Cover_02.png>
-Package luatex.def Info: Cover_02.png  used on input line 213.
-(luatex.def)             Requested size: 597.55792pt x 818.4733pt.
-
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
-File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
-File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 7.3pt on input line 213.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 213.
- [1
+LaTeX Info: Redefining \ref on input line 323.
+LaTeX Info: Redefining \pageref on input line 323.
+LaTeX Info: Redefining \nameref on input line 323.
 
 
-<./Cover_02.png>]
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/sl' in size <10> not available
-(Font)              Font shape `TU/Cambria(0)/m/it' tried instead on input line 
-213.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 213.
- [2{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Info: Redefining \rmfamily on input line 213.
-LaTeX Info: Redefining \sffamily on input line 213.
-LaTeX Info: Redefining \ttfamily on input line 213.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 20.74pt on input line 218.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/n' will be
-(Font)              scaled to size 20.74pt on input line 218.
- (./_main.toc
-LaTeX Info: Redefining \rmfamily on input line 1.
-LaTeX Info: Redefining \sffamily on input line 1.
-LaTeX Info: Redefining \ttfamily on input line 1.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 2.
-
-[3
-
-])
-\tf@toc=\write6
-
-\openout6 = _main.toc
- [4]
-Overfull \hbox (12.17961pt too wide) in paragraph at lines 258--267
-\TU/Cambria(0)/m/n/10 czym się zaj-mu-je oraz wy-ja-śnio-no \TU/Cambria(0)/b/
-n/10 pod-sta-wowewo-we po-ję-cia\TU/Cambria(0)/m/n/10 , któ-ry-mi sta-ty-sty-k
-a się po-słu-gu-je,
- []
-
-[5
-
-]
-Rozdział 1.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 279.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 279.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/n' will be
-(Font)              scaled to size 17.28pt on input line 279.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/m/n' will be
-(Font)              scaled to size 14.4pt on input line 282.
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 282.
-[6
-
-] [7] [8]
-<./Model1_cropped.png, id=180, 299.1978pt x 154.4169pt>
-File: ./Model1_cropped.png Graphic file (type png)
-<use ./Model1_cropped.png>
-Package luatex.def Info: ./Model1_cropped.png  used on input line 500.
-(luatex.def)             Requested size: 299.2153pt x 154.42592pt.
- [9] [10<./Model1_cropped.png>] [11] [12] [13] [14]
-Rozdział 2.
-
-Underfull \vbox (badness 2671) has occurred while \output is active []
-
- [15
-
-]
-[16]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [17]
-[18]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-6-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1010 ...main_files/figure-latex/unnamed-chunk-6-1}
-                                                  
-? s
-OK, entering \scrollmode...
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-7-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1016 ...main_files/figure-latex/unnamed-chunk-7-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
+LaTeX Warning: File `Cover_03.png' not found on input line 323.
 
 
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-8-1' not found.
+! Package luatex.def Error: File `Cover_03.png' not found: using draft setting.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1031 ...main_files/figure-latex/unnamed-chunk-8-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-9-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1035 ...main_files/figure-latex/unnamed-chunk-9-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-10-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1045 ...ain_files/figure-latex/unnamed-chunk-10-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[19]
-<./FN_diagram.jpg, id=269, 1636.1125pt x 1027.84pt>
-File: ./FN_diagram.jpg Graphic file (type jpg)
-<use ./FN_diagram.jpg>
-Package luatex.def Info: ./FN_diagram.jpg  used on input line 1068.
-(luatex.def)             Requested size: 320.0767pt x 201.07886pt.
- [20<./FN_diagram.jpg>]
-<./distributions.png, id=280, 614.295pt x 366.4089pt>
-File: ./distributions.png Graphic file (type png)
-<use ./distributions.png>
-Package luatex.def Info: ./distributions.png  used on input line 1096.
-(luatex.def)             Requested size: 352.11081pt x 210.02374pt.
- [21<./distributions.png>] [22]
-<./neg_posit_screw.png, id=295, 450.0012pt x 366.4089pt>
-File: ./neg_posit_screw.png Graphic file (type png)
-<use ./neg_posit_screw.png>
-Package luatex.def Info: ./neg_posit_screw.png  used on input line 1275.
-(luatex.def)             Requested size: 284.52534pt x 231.67188pt.
- [23]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-14-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1344 ...ain_files/figure-latex/unnamed-chunk-14-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-16-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1363 ...ain_files/figure-latex/unnamed-chunk-16-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-LaTeX Warning: File `_main_files/figure-latex/unnamed-chunk-17-1.pdf' not found 
-on input line 1384.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/unnamed-chunk-17-1.p
-df' not found: using draft setting.
 
 See the luatex.def package documentation for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.1384 ...files/figure-latex/unnamed-chunk-17-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
+l.323 \begin{document}
+                    
+? x
 
-
-Underfull \vbox (badness 1132) has occurred while \output is active []
-
- [24<./neg_posit_screw.png>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [25]
-<./boxPlotExample.png, id=319, 742.775pt x 304.13625pt>
-File: ./boxPlotExample.png Graphic file (type png)
-<use ./boxPlotExample.png>
-Package luatex.def Info: ./boxPlotExample.png  used on input line 1411.
-(luatex.def)             Requested size: 284.53552pt x 116.50575pt.
-
-[26<./boxPlotExample.png>]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-18-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1444 ...ain_files/figure-latex/unnamed-chunk-18-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-19-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1457 ...ain_files/figure-latex/unnamed-chunk-19-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[27]
-Rozdział 3.
-
-LaTeX Warning: File `_main_files/figure-latex/rwcWeight-1.pdf' not found on inpu
-t line 1522.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/rwcWeight-1.pdf' not
- found: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1522 ...{_main_files/figure-latex/rwcWeight-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Overfull \hbox (1.95374pt too wide) in paragraph at lines 1543--1547
-\TU/Cambria(0)/m/n/10 131 ki-lo-gra-mów. Gdy-byśby-śmy mie-li pe-cha i wy-lo-
-so-wa-li te skraj-nie nie-praw-dzi-we war-to-ści
- []
-
-[28
-
-]
-
-LaTeX Warning: File `_main_files/figure-latex/wagaSrednia-1.pdf' not found on in
-put line 1584.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/wagaSrednia-1.pdf' n
-ot found: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1584 ...main_files/figure-latex/wagaSrednia-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[29]
-
-LaTeX Warning: File `_main_files/figure-latex/wiekKnR-1.pdf' not found on input 
-line 1647.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/wiekKnR-1.pdf' not f
-ound: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1647 ...cs{_main_files/figure-latex/wiekKnR-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[30]
-
-LaTeX Warning: File `_main_files/figure-latex/wiekSredni-1.pdf' not found on inp
-ut line 1718.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/wiekSredni-1.pdf' no
-t found: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1718 ..._main_files/figure-latex/wiekSredni-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Overfull \hbox (11.53734pt too wide) in paragraph at lines 1722--1725
-[]\TU/Cambria(0)/m/n/10 Ob-ser-wu-je-my to sa-mo co w przy-pad-ku wa-gi rug-bysb
-y-stów: im więk-sza pró-ba tym do-kład-niej-
- []
-
-[31]
-
-! LaTeX Error: File `_main_files/figure-latex/normalApprox-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1762 ...]{_main_files/figure-latex/normalApprox-1}
-                                                   \caption{Rozkład normaln...
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[32]
-
-LaTeX Warning: File `_main_files/figure-latex/rozkladP-1.pdf' not found on input
- line 1837.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/rozkladP-1.pdf' not 
-found: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1837 ...s{_main_files/figure-latex/rozkladP-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[33] [34] [35] [36]
-LaTeX Font Info:    Font shape `TU/Cambria(0)/b/it' will be
-(Font)              scaled to size 10.0pt on input line 2025.
- [37] [38]
-Rozdział 4.
-<./DiagramMetod.png, id=432, 693.59125pt x 273.02pt>
-File: ./DiagramMetod.png Graphic file (type png)
-<use ./DiagramMetod.png>
-Package luatex.def Info: ./DiagramMetod.png  used on input line 2088.
-(luatex.def)             Requested size: 320.10359pt x 126.00314pt.
-[39
-
-<./DiagramMetod.png>] [40] [41] [42] [43]
-Underfull \vbox (badness 3068) has occurred while \output is active []
-
- [44]
-[45]
-<./TestFlowChart.png, id=476, 502.87875pt x 296.10625pt>
-File: ./TestFlowChart.png Graphic file (type png)
-<use ./TestFlowChart.png>
-Package luatex.def Info: ./TestFlowChart.png  used on input line 2523.
-(luatex.def)             Requested size: 266.73932pt x 157.06206pt.
-LaTeX Font Info:    Font shape `TU/CambriaMath(2)/m/n' will be
-(Font)              scaled to size 12.00128pt on input line 2551.
-LaTeX Font Info:    Font shape `TU/CambriaMath(2)/m/n' will be
-(Font)              scaled to size 8.00085pt on input line 2551.
-LaTeX Font Info:    Font shape `TU/CambriaMath(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 2551.
-LaTeX Font Info:    Font shape `TU/CambriaMath(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 2551.
- [46<./TestFlowChart.png>]
-
-LaTeX Warning: File `_main_files/figure-latex/unnamed-chunk-42-1.pdf' not found 
-on input line 2618.
-
-
-! Package luatex.def Error: File `_main_files/figure-latex/unnamed-chunk-42-1.p
-df' not found: using draft setting.
-
-See the luatex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.2618 ...files/figure-latex/unnamed-chunk-42-1.pdf}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Underfull \vbox (badness 3849) has occurred while \output is active []
-
- [47]
-[48]
-Underfull \hbox (badness 10000) in paragraph at lines 2745--2745
-[]\TU/lmtt/m/n/10 ## Kruskal-Wallis chi-squared = 1.5145, df = 3, p-
- []
-
-
-Underfull \hbox (badness 2894) in paragraph at lines 2748--2752
-[]\TU/Cambria(0)/m/n/10 Praw-do-po-do-bień-stwo tak du-żych róż-nic w war-to
--ściach śred-nich przy
- []
-
-
-Underfull \hbox (badness 6808) in paragraph at lines 2748--2752
-\TU/Cambria(0)/m/n/10 za-ło-że-niu, że śred-nie we wszyst-kich gru-pach s
-ą iden-tycz-ne wy-no-si
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [49]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-49-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.2785 ...ain_files/figure-latex/unnamed-chunk-49-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[50]
-<./correlation_expl.png, id=521, 794.97pt x 578.16pt>
-File: ./correlation_expl.png Graphic file (type png)
-<use ./correlation_expl.png>
-Package luatex.def Info: ./correlation_expl.png  used on input line 2823.
-(luatex.def)             Requested size: 352.11688pt x 256.085pt.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-52-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.2864 ...ain_files/figure-latex/unnamed-chunk-52-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[51]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [52<./correlation_expl.png>] [53]
-<./kmnk_roznice.png, id=550, 441.90094pt x 343.2825pt>
-File: ./kmnk_roznice.png Graphic file (type png)
-<use ./kmnk_roznice.png>
-Package luatex.def Info: ./kmnk_roznice.png  used on input line 2943.
-(luatex.def)             Requested size: 284.54181pt x 221.04099pt.
- [54<./kmnk_roznice.png>] [55]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-54-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.3058 ...ain_files/figure-latex/unnamed-chunk-54-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[56]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-57-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.3096 ...ain_files/figure-latex/unnamed-chunk-57-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[57] [58] [59] [60]
-Overfull \hbox (15.73724pt too wide) in paragraph at lines 3348--3363
-[][] 
- []
-
-
-Overfull \hbox (6.87982pt too wide) in paragraph at lines 3374--3389
-[][] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [61]
-Overfull \hbox (6.87982pt too wide) in paragraph at lines 3416--3430
-[][] 
- []
-
-
-Overfull \hbox (1.34271pt too wide) in paragraph at lines 3434--3447
-[][] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [62]
-[63] [64]
-<./ROCcurve.png, id=614, 649.42625pt x 609.27625pt>
-File: ./ROCcurve.png Graphic file (type png)
-<use ./ROCcurve.png>
-Package luatex.def Info: ./ROCcurve.png  used on input line 3587.
-(luatex.def)             Requested size: 266.75204pt x 250.2604pt.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-68-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.3618 ...ain_files/figure-latex/unnamed-chunk-68-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Overfull \hbox (1.34271pt too wide) in paragraph at lines 3657--3667
-[][] 
- []
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-74-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.3685 ...ain_files/figure-latex/unnamed-chunk-74-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[65] [66<./ROCcurve.png>] [67] [68] [69]
-Rozdział 5.
-[70
-
-] [71]
-<./pomiar_ses-cropped.png, id=680, 1276.77pt x 511.9125pt>
-File: ./pomiar_ses-cropped.png Graphic file (type png)
-<use ./pomiar_ses-cropped.png>
-Package luatex.def Info: ./pomiar_ses-cropped.png  used on input line 3949.
-(luatex.def)             Requested size: 320.08789pt x 128.33711pt.
- [72]
-Underfull \vbox (badness 2205) has occurred while \output is active []
-
- [73<./pomiar_ses-cropped.png>] [74]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-77-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4087 ...ain_files/figure-latex/unnamed-chunk-77-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-78-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4098 ...ain_files/figure-latex/unnamed-chunk-78-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-79-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4102 ...ain_files/figure-latex/unnamed-chunk-79-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-80-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4106 ...ain_files/figure-latex/unnamed-chunk-80-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-81-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4111 ...ain_files/figure-latex/unnamed-chunk-81-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Overfull \hbox (5.53627pt too wide) has occurred while \output is active
-\TU/Cambria(0)/m/sl/10 5.2. Wiedza na tem-at szkodli-woś-ci pale-nia i jej uwar
-unk-owa-nia wśród stu-den-tów PSW \TU/Cambria(0)/m/n/10 75
- []
-
-[75] [76]
-Overfull \hbox (5.53627pt too wide) has occurred while \output is active
-\TU/Cambria(0)/m/sl/10 5.2. Wiedza na tem-at szkodli-woś-ci pale-nia i jej uwar
-unk-owa-nia wśród stu-den-tów PSW \TU/Cambria(0)/m/n/10 77
- []
-
-[77]
-Overfull \hbox (4.12439pt too wide) in paragraph at lines 4342--4344
-[]\TU/Cambria(0)/m/n/10 In-ter-pre-ta-cja wy-ni-ków te-stu Bec-ka: 0--19 bra-k/
-ła-god-na de-pre-sja; 20--25 umiar-kowako-wa-na;
- []
-
-[78]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-93-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4380 ...ain_files/figure-latex/unnamed-chunk-93-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-94-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4384 ...ain_files/figure-latex/unnamed-chunk-94-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-95-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4388 ...ain_files/figure-latex/unnamed-chunk-95-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-96-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4393 ...ain_files/figure-latex/unnamed-chunk-96-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[79] [80] [81] [82]
-Overfull \hbox (7.452pt too wide) in paragraph at lines 4671--4687
-[][] 
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [83]
-
-! LaTeX Error: File `_main_files/figure-latex/unnamed-chunk-108-1' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.4717 ...in_files/figure-latex/unnamed-chunk-108-1}
-                                                  
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-Underfull \vbox (badness 2635) has occurred while \output is active []
-
- [84]
-[85] [86] [87]
-Overfull \hbox (17.14333pt too wide) in paragraph at lines 5153--5158
-[]\TU/Cambria(0)/m/n/10 Miej-sce pra-cy \chineseFont □ \TU/Cambria(0)/m/n/10 
-Od-dział za-bie-go-wy \chineseFont □ \TU/Cambria(0)/m/n/10 Od-dział za-cho-w
-awcwaw-czy \chineseFont □ \TU/Cambria(0)/m/n/10 Przy-chod-nia-/po-rad-
- []
-
-[88
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-] [89
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-Missing character: There is no ☒ (U+2612) in font NotoSansTC-Regular!
-]
-Underfull \hbox (badness 10000) in paragraph at lines 5321--5322
-[]\TU/Cambria(0)/m/n/10 (Zde-cy-do-wa-nie niesatysfakcjonująca-Niesatysfakcjonu
-jąca-TP-Satysfakcjonująca-
- []
-
-[90] [91] [92]
-Rozdział 6.
-<./jamovi_main_screen.png, id=1024, 965.85844pt x 625.58719pt>
-File: ./jamovi_main_screen.png Graphic file (type png)
-<use ./jamovi_main_screen.png>
-Package luatex.def Info: ./jamovi_main_screen.png  used on input line 5500.
-(luatex.def)             Requested size: 337.87866pt x 218.84424pt.
-[93
-
-<./jamovi_main_screen.png>] [94]
-<./GoogleFormsTestA.png, id=1050, 938.75719pt x 257.46187pt>
-File: ./GoogleFormsTestA.png Graphic file (type png)
-<use ./GoogleFormsTestA.png>
-Package luatex.def Info: ./GoogleFormsTestA.png  used on input line 5578.
-(luatex.def)             Requested size: 337.86638pt x 92.66261pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 5583--5593
-\TU/lmtt/m/n/10 biorąc jestem zadowolony ze swojej pracy \TU/Cambria(0)/m/n/10
- (\TU/lmtt/m/n/10 C\TU/Cambria(0)/m/n/10 ), \TU/lmtt/m/n/10 Ogólnie rzecz bior
-ąc,
- []
-
-
-Underfull \hbox (badness 1448) in paragraph at lines 5583--5593
-\TU/lmtt/m/n/10 lubię tu pracować \TU/Cambria(0)/m/n/10 (\TU/lmtt/m/n/10 D\TU
-/Cambria(0)/m/n/10 ), \TU/lmtt/m/n/10 Jakie według Ciebie choroby układu oddec
-howego
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 5583--5593
-\TU/lmtt/m/n/10 mogą być spowodowane bezpośrednio przez palenie papierosów? \TU/Cambria(0)/m/n/10 (\TU/lmtt/m/n/10 E\TU/Cambria(0)/m/n/10 ),
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 5583--5593
-\TU/lmtt/m/n/10 Często poważnie rozważam odejście z obecnej pracy \TU/Cambr
-ia(0)/m/n/10 (\TU/lmtt/m/n/10 F\TU/Cambria(0)/m/n/10 ), \TU/lmtt/m/n/10 Zamierza
-m
- []
-
-<./GoogleFormsTestHdr.png, id=1052, 956.82469pt x 204.765pt>
-File: ./GoogleFormsTestHdr.png Graphic file (type png)
-<use ./GoogleFormsTestHdr.png>
-Package luatex.def Info: ./GoogleFormsTestHdr.png  used on input line 5614.
-(luatex.def)             Requested size: 337.87204pt x 72.3062pt.
-
-Underfull \hbox (badness 2600) in paragraph at lines 5625--5629
-[]\TU/Cambria(0)/m/n/10 Py-ta-nia ozna-czo-ne ja-ko \TU/lmtt/m/n/10 s1\TU/Cambr
-ia(0)/m/n/10 /\TU/lmtt/m/n/10 s2\TU/Cambria(0)/m/n/10 /\TU/lmtt/m/n/10 s3 \TU/C
-ambria(0)/m/n/10 mie-rzą \TU/Cambria(0)/b/n/10 sa-tys-fak-cję z pra-cy\TU/Cam
-bria(0)/m/n/10 ; py-ta-nia
- []
-
-[95<./GoogleFormsTestA.png>]
-<./Jamovi_data_import.png, id=1063, 966.61125pt x 524.71031pt>
-File: ./Jamovi_data_import.png Graphic file (type png)
-<use ./Jamovi_data_import.png>
-Package luatex.def Info: ./Jamovi_data_import.png  used on input line 5639.
-(luatex.def)             Requested size: 337.87653pt x 183.41116pt.
-
-Underfull \hbox (badness 2205) in paragraph at lines 5650--5655
-\TU/Cambria(0)/m/n/10 tych zmien-nych chce-my zmie-nić (prze-ko-do-wać) na ran
--gi wg sche-ma-tu:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 5650--5655
-\TU/lmtt/m/n/10 Zdecydowanie się nie zgadzam \TU/Cambria(0)/m/n/10 = 1; \TU/lm
-tt/m/n/10 Nie zgadzam się \TU/Cambria(0)/m/n/10 = 2; \TU/lmtt/m/n/10 Trudno
- []
-
-[96<./GoogleFormsTestHdr.png><./Jamovi_data_import.png>]
-Underfull \hbox (badness 1199) in paragraph at lines 5688--5692
-[]\TU/Cambria(0)/m/n/10 War-to-ści zmien-nych \TU/lmtt/m/n/10 wiek \TU/Cambria
-(0)/m/n/10 oraz \TU/lmtt/m/n/10 staz \TU/Cambria(0)/m/n/10 są licz-ba-mi. Mo-g
-ą być ana-li-zo-wa-ne
- []
-
-<./przeksztalcenie_0.png, id=1072, 964.35281pt x 310.91156pt>
-File: ./przeksztalcenie_0.png Graphic file (type png)
-<use ./przeksztalcenie_0.png>
-Package luatex.def Info: ./przeksztalcenie_0.png  used on input line 5710.
-(luatex.def)             Requested size: 337.86699pt x 108.92978pt.
-[97<./przeksztalcenie_0.png>]
-<./przeksztalcenie_1.png, id=1084, 951.555pt x 308.65312pt>
-File: ./przeksztalcenie_1.png Graphic file (type png)
-<use ./przeksztalcenie_1.png>
-Package luatex.def Info: ./przeksztalcenie_1.png  used on input line 5721.
-(luatex.def)             Requested size: 337.86972pt x 109.59381pt.
-<./przeksztalcenie_1p.png, id=1086, 951.555pt x 318.43968pt>
-File: ./przeksztalcenie_1p.png Graphic file (type png)
-<use ./przeksztalcenie_1p.png>
-Package luatex.def Info: ./przeksztalcenie_1p.png  used on input line 5770.
-(luatex.def)             Requested size: 337.86972pt x 113.06874pt.
- [98<./przeksztalcenie_1.png>]
-<./przeksztalcenie_3.png, id=1096, 947.79094pt x 315.42844pt>
-File: ./przeksztalcenie_3.png Graphic file (type png)
-<use ./przeksztalcenie_3.png>
-Package luatex.def Info: ./przeksztalcenie_3.png  used on input line 5788.
-(luatex.def)             Requested size: 337.86374pt x 112.44232pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 5796--5807
-\TU/lmtt/m/n/10 płuc \TU/Cambria(0)/m/n/10 (B), \TU/lmtt/m/n/10 Przewlekłe zap
-alenie oskrzeli\TU/Cambria(0)/m/n/10 , \TU/lmtt/m/n/10 Infekcje dróg oddechowyc
-h\TU/Cambria(0)/m/n/10 ,
- []
-
-
-Overfull \hbox (326.84056pt too wide) in paragraph at lines 5814--5814
-[]\TU/lmtt/m/n/10 ...,Przewlekła obturacyjna choroba płuc;Astma oskrzelowa;Ale
-rgie wziewne;Gruźlica;Zapalenie płuc;Przewlekłe zapalenie oskrzeli,...[] 
- []
-
-[99<./przeksztalcenie_1p.png><./przeksztalcenie_3.png>]
-Overfull \hbox (95.84056pt too wide) in paragraph at lines 5817--5817
-[]\TU/lmtt/m/n/10 ...,Przewlekła obturacyjna choroba płuc;Astma oskrzelowa;Inf
-ekcje dróg oddechowych,...[] 
- []
-
-<./przeksztalcenie_4.png, id=1107, 948.54375pt x 261.97874pt>
-File: ./przeksztalcenie_4.png Graphic file (type png)
-<use ./przeksztalcenie_4.png>
-Package luatex.def Info: ./przeksztalcenie_4.png  used on input line 5833.
-(luatex.def)             Requested size: 337.87157pt x 93.3169pt.
-<./przeksztalcenie_contains.png, id=1108, 942.52126pt x 286.82156pt>
-File: ./przeksztalcenie_contains.png Graphic file (type png)
-<use ./przeksztalcenie_contains.png>
-Package luatex.def Info: ./przeksztalcenie_contains.png  used on input line 5837
-.
-(luatex.def)             Requested size: 337.86923pt x 102.81802pt.
-[100<./przeksztalcenie_4.png><./przeksztalcenie_contains.png>]
-<./zmienna_satysfakcja.png, id=1118, 948.54375pt x 234.1247pt>
-File: ./zmienna_satysfakcja.png Graphic file (type png)
-<use ./zmienna_satysfakcja.png>
-Package luatex.def Info: ./zmienna_satysfakcja.png  used on input line 5908.
-(luatex.def)             Requested size: 337.87157pt x 83.39528pt.
- [101]
-<./statystyki_opisowe_okno.png, id=1129, 948.54375pt x 519.44063pt>
-File: ./statystyki_opisowe_okno.png Graphic file (type png)
-<use ./statystyki_opisowe_okno.png>
-Package luatex.def Info: ./statystyki_opisowe_okno.png  used on input line 5940.
-
-(luatex.def)             Requested size: 337.87157pt x 185.0249pt.
- [102<./zmienna_satysfakcja.png><./statystyki_opisowe_okno.png>]
-<./statystyki_opisowe_wynik.png, id=1139, 942.52126pt x 536.75531pt>
-File: ./statystyki_opisowe_wynik.png Graphic file (type png)
-<use ./statystyki_opisowe_wynik.png>
-Package luatex.def Info: ./statystyki_opisowe_wynik.png  used on input line 5954
-.
-(luatex.def)             Requested size: 337.86923pt x 192.41273pt.
-<./tabele_krzyzowe.png, id=1141, 950.80219pt x 559.33969pt>
-File: ./tabele_krzyzowe.png Graphic file (type png)
-<use ./tabele_krzyzowe.png>
-Package luatex.def Info: ./tabele_krzyzowe.png  used on input line 5976.
-(luatex.def)             Requested size: 337.87808pt x 198.76755pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 5982--5984
-\TU/Cambria(0)/m/n/10 Wy-bie-ra-my \TU/lmtt/m/n/10 Analizy\chineseFont →\TU/l
-mtt/m/n/10 Testy t\chineseFont →\TU/lmtt/m/n/10 Test t dla prób niezależnych
- \TU/Cambria(0)/m/n/10 i/lub
- []
-
-<./testy.png, id=1143, 950.04938pt x 540.51938pt>
-File: ./testy.png Graphic file (type png)
-<use ./testy.png>
-Package luatex.def Info: ./testy.png  used on input line 5989.
-(luatex.def)             Requested size: 337.87149pt x 192.228pt.
-
-Underfull \vbox (badness 1057) has occurred while \output is active []
-
- [103<./statystyki_opisowe_wynik.png>] [104<./tabele_krzyzowe.png><./testy.png>]
-<./regresja_liniowa.png, id=1162, 947.79094pt x 540.51938pt>
-File: ./regresja_liniowa.png Graphic file (type png)
-<use ./regresja_liniowa.png>
-Package luatex.def Info: ./regresja_liniowa.png  used on input line 6005.
-(luatex.def)             Requested size: 337.86374pt x 192.68161pt.
- [105<./regresja_liniowa.png>]
-The property list \polyglossia@langsetup contains the pairs (without outer
-braces):
->  {latex/script}  =>  {latin}
->  {latex/lcscript}  =>  {latin}
->  {latex/scripttag}  =>  {}
->  {latex/language}  =>  {Latex}
->  {latex/langtag}  =>  {ENG}
->  {latex/bcp47}  =>  {}
->  {latex/hyphennames}  =>  {english}
->  {latex/direction}  =>  {LR}
->  {latex/hyphenmins}  =>  {2,3}
->  {latex/frenchspacing}  =>  {false}
->  {latex/indentfirst}  =>  {false}
->  {latex/fontsetup}  =>  {true}
->  {latex/envname}  =>  {latex}
->  {latex/babelname}  =>  {latex}
->  {latex/localnumeral}  =>  {polyglossia@C@localnumeral}
->  {latex/Localnumeral}  =>  {polyglossia@C@localnumeral}
->  {polish/script}  =>  {latin}
->  {polish/lcscript}  =>  {latin}
->  {polish/scripttag}  =>  {}
->  {polish/language}  =>  {Polish}
->  {polish/langtag}  =>  {PLK}
->  {polish/bcp47}  =>  {pl}
->  {polish/hyphennames}  =>  {polish}
->  {polish/direction}  =>  {LR}
->  {polish/hyphenmins}  =>  {2,2}
->  {polish/frenchspacing}  =>  {true}
->  {polish/indentfirst}  =>  {false}
->  {polish/fontsetup}  =>  {true}
->  {polish/envname}  =>  {polish}
->  {polish/babelname}  =>  {polish}
->  {polish/localnumeral}  =>  {polyglossia@C@localnumeral}
->  {polish/Localnumeral}  =>  {polyglossia@C@localnumeral}.
- [106
-
-] (./_main.aux
-LaTeX Info: Redefining \rmfamily on input line 21.
-LaTeX Info: Redefining \sffamily on input line 21.
-LaTeX Info: Redefining \ttfamily on input line 21.
-))
 
 Here is how much of LuaTeX's memory you used:
- 40486 strings out of 478824
- 125086,1648299 words of node,token memory allocated
- 1551 words of node memory still in use:
-   30 hlist, 2 vlist, 14 rule, 2 glue, 4 kern, 1 glyph, 119 attribute, 62 glue_s
-pec, 119 attribute_list, 2 write, 1 user_defined, 24 pdf_literal, 11 pdf_action,
- 24 pdf_colorstack nodes
-   avail lists: 1:4,2:1268,3:648,4:170,5:1224,6:107,7:10603,8:113,9:648,10:28,11
-:1344
- 56529 multiletter control sequences out of 65536+600000
- 99 fonts using 41530207 bytes
- 101i,11n,116p,1001b,1077s stack positions out of 5000i,500n,10000p,200000b,200000s
-</home/tomek/.fonts/cambriaz.ttf></home/tomek/.fonts/cambria.ttc></usr/share/tex
-mf/fonts/opentype/public/lm/lmmono10-regular.otf></home/tomek/.fonts/cambria.ttc
-></home/tomek/.fonts/cambria.ttc></home/tomek/.fonts/cambria.ttc></home/tomek/.f
-onts/NotoSansTC-Regular.otf></home/tomek/.fonts/cambriai.ttf></home/tomek/.fonts
-/cambriab.ttf></home/tomek/.fonts/cambria.ttc>
-Output written on _main.pdf (106 pages, 3466324 bytes).
+ 37371 strings out of 478824
+ 125086,1373583 words of node,token memory allocated 1369 words of node memory still in use:
+   29 hlist, 1 vlist, 14 rule, 3 dir, 2 glue, 4 kern, 1 glyph, 82 attribute, 63 
+glue_spec, 82 attribute_list, 2 temp, 7 if_stack, 2 write, 1 user_defined, 24 pd
+f_literal, 1 pdf_dest, 25 pdf_colorstack nodes
+   avail lists: 1:2,2:5,3:1,4:1,5:2,6:1,7:1,9:4,11:1
+ 55676 multiletter control sequences out of 65536+600000
+ 88 fonts using 31839735 bytes
+ 101i,1n,116p,509b,274s stack positions out of 5000i,500n,10000p,200000b,200000s
 
-PDF statistics: 1394 PDF objects out of 1440 (max. 8388607)
- 1178 compressed objects within 12 object streams
- 591 named destinations out of 1000 (max. 131072)
- 592 words of extra memory for PDF output out of 10000 (max. 100000000)
-
+warning  (pdf backend): no pages of output.
+! error:  (pdf backend): already written content discarded, no output file produ
+ced.
+!  ==> Fatal error occurred, no output PDF file produced!
