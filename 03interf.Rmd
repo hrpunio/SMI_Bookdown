@@ -1,198 +1,1026 @@
-# Wprowadzenie do wnioskowania statystycznego {#interference}
+# Niematematyczne wprowadzenie do wnioskowania statystycznego {#interference}
 
-**Chcemy się dowiedzieć czegoś na temat populacji (całości)
-na podstawie próby (części tej całości).**
+## Prawdopodobieństwo, zmienna losowa, rzadkość
 
-Przykładowo chcemy ocenić, ile wynosi średnia waga główki kapusty
-na 100-hektarowym polu. Można ściąć wszystkie i zważyć, ale można też ściąć
-trochę (pobrać próbę się mówi uczenie) zważyć i poznać średnią
-na całym polu z dobrą dokładnością.
+Potocznie **prawdopodobieństwo**, to stopień, w jakim coś może się wydarzyć
+-- czyli jak bardzo coś wydaje się możliwe,
+oczekiwane lub przewidywalne. Matematycy zamiast **coś** używają pojęcia
+**zdarzenie**. Zdarzenie jest rezultatem końcowym jakiegoś eksperymentu
+zwanego też obserwacją. Eksperyment może się skończyć
+na wiele sposobów/zdarzeń,
+każdy sposób z określonym prawdopodobieństwem. W najprostszym
+przykładzie eksperymentem jest rzut monetą, a zdarzeniem wypadnięcie orła
+lub reszki.
 
-## Masa ciała uczestników PŚ w rugby
+Często określa się prawdopodobieństwo liczbowo używając
+procentów. Jeżeli zdarzenie przykładowo ma 90% prawdopodobieństwo realizacji
+a eksperyment powtórzymy 100 razy, 
+to będziemy oczekiwać, że zdarzenie powtórzy się około 90 razy.
+Nie dokładnie 90 razy, ale 90 plus minus kilka razy, no bo czasami
+się nie zdarzy (90% prawdopodobieństwo to nie pewność!).
+Z drugiej strony będziemy bardzo zdziwienie jeżeli w tych stu próbach
+nasze zdarzenie zdarzy się zaledwie 15 albo nawet 25 razy. Dlaczego
+będziemy zdziwnieni? Bo doświadczenie życiowe uczy nas że takie coś
+jest **bardzo mało prawdopodobne** (albo **rzadkie**).
 
+Matematycy do określenia liczbowej wartości prawdopodobieństwa
+nie używają procentów tylko liczby z przedziały [0;1].
+Wartość zero oznacza, że zdarzenie nie ma szans
+na realizację, a wartość jeden, że zdarzy się na pewno.
+Suma prawdopodobieństw wszystkich zdarzeń, którymi może się zakończyć
+eksperyment wynosi 1, no bo przecież któreś się zrealizuje tylko nie wiemy
+które. Na pewno wynikiem rzutu monetą będzie orzeł lub reszka.
 
-```{r}
-r <- read.csv("rwc2015.csv", sep = ';', dec = ",",  header=T, na.string="NA")
+**Zmienną losową** można sobie wyobrazić jako abstrakcyjny
+mechanizm generowania
+wartości liczbowych z określonymi prawdopodobieństwami. W tym mechaniźmie
+każdej możliwej do przyjęcia wartości zmiennej odpowiada
+prawdopodobieństwo zrealizowania się tejże wartości. Mamy więc zmienną, która
+może przyjąć wartości z pewnego zbioru, ale te wartości może przyjąć
+z określonymi prawdopodobieństwami, które fachowo określa się
+jako **rozkład prawdopodobieństwa**.
+Rozkład prawdopodobieństwa definiuje zmienną losową; jest to zwykle
+pewna funkcja matematyczna.
 
-w <- as.vector(na.omit(r$weight))
-wN <- length(w)
-```
+Jeżeli zmienną losową przyjmiemy za **model populacji generalnej**, to
+$n$-elementowa próba losowa jest $n$-krotną realizacją tejże
+zmiennej losowej. Na podstawie tej próby będziemy wnioskować o szczegółach
+populacji. Podstawową strategią wnioskowania będzie **rzadkość**.
+Omówmy tę strategię na prostym przykładzie.
 
-W turnieju o Puchar Świata w rugby w 2015 roku uczestniczyło
-`r wN` rugbystów. Znamy szczegółowe dane odnośnie do wagi każdego
-uczestnika turnieju. Obliczamy (prawdziwą) średnią, odchylenie standardowe 
-i współczynnik zmienności masy ciała:
+::: {.example}
+Przykład: Oszacowanie odsetka kobiet w dużej populacji
 
-```{r}
-summary(w)
-## 102.8 kg
-#sd(w)
-## 12.9 kg
-true.mean.w <- mean(w)
-## 46.24 lat
-#sd(w, na.rm = T)
-max.err <- 0.1 * true.mean.w 
-max.err.sd <- sd(w, na.rm = T) 
+Zachodzi przypuszczenie, że w pewnej dużej grupie osób odsetek
+kobiet wynosi 90%. Pobrano 200 osobową próbę losową, w której znalazły się 167
+kobiety, tj. odsetek ten wyniósł 83,5%.
+Powstaje pytanie czy da się utrzymać przypuszczenie, co do 90% odsetka
+kobiet w populacji generalnej?
 
-#max.err.sd / true.mean.w * 100
-```
+Wyżej wymienione doświadczenie życiowe uczy nas, że 200-krotne potórzenie eksperymentu, w którym wynik
+oznaczony jako „wylosowano kobietę” ma prawdopodobieństwo równe 90%
+powinien skutkować wylosowaniem w próbie około 180 kobiet.
+Jeżeli otrzymamy w próbie na przykład 50 kobiet, to raczej będziemy
+sceptyczni, że w populacji generalnej kobiet jest 90%. Będziemy
+sceptyczni, bo takie zdarzenie **jest
+bardzo mało prawdopodobne**, tj. jest **rzadkie**. Ogólnie będziemy
+uważali otrzymanie zdarzenia **rzadkiego** jako sygnał do odrzucenia
+przypuszczenia odnośnie populacji generalnej na zasadzie, że
+zrealizowało się coś co w zasadzie nie powinno się zdarzyć.
+Dzięki zastosowaniu metod statystyki matematycznej możemy
+precyzyjnie zmierzyć ową **rzadkość**, jako prawdopodobieństwo
+zrealizowania się określonego zdarzenia.
 
-Czyli średnio rugbysta na turnieju ważył 
-`r round(true.mean.w, 2)` kg (`Mean` na wydruku powyżej),
-a odchylenie standardowe (*s*) wyniosło `r round(max.err.sd, 2)` kg.
+W naszym konkretnym przykładzie zrealizowało się zdarzenie, którego
+prawdopodobieństwo wynosi P(K=167) = 0,0014 (symbol $P(X)$ oznacza prawdopodobieństwo
+zrealizowania się zdarzenia $X$).
+Prawdopodobieństwo otrzymania 180 kobiet
+wynosi $P(K=180) = 0,0936$ czyli też nie jest za duże. Powinniśmy zatem porównywać
+nie pojedyncze zdarzenia, ale zbiory zdarzeń. Jeżeli nasza strategia
+oparta jest o rzadkości, to jakie zdarzenia są rzadkie? Różniące
+się znacznie na plus lub minus od 180. Prawdopodobieństwo
+zdarzenia $P(K ≤ 167) = 0,003$? 
+Natomiast prawdopodobieństwo zdarzenia $P(K ≥ 193) = 0,00015$. Suma tych prawdopodobieństw
+jest równa $0,0031$. Wylosowanie 167 kobiet lub mniej albo 193 kobiet lub więcej
+przy założeniu, że odsetek kobiet w populacji generalnej jest równy 90%
+zdarza się
+3 razy na tysiąc. To jest mniej więcej tak samo prawdopodobne jak ośmiokrotne wyrzucenie
+orła pod rząd.
 
-Rozkład, pokazany na rysunku \@ref(fig:rwcWeight), jest dwumodalny, bo w rugby są dwie grupy zawodników
-i wcale nie wszyscy ważą ponad 110 kilogramów.
+Jeżeli przyjmiemy, że jak coś się zdarza 1 razy na 100 lub mniej to jest rzadkie, wówczas
+otrzymanie w próbie 167 kobiet lub mniej albo 193 lub więcej będzie skutkować
+decyzją o odrzuceniu przypuszczenia, że w populacji generalnej 90% to kobiety.
+Bez statystyki matematycznej odpowiedź na pytanie o związek pomiędzy liczbą kobiet w próbie
+a odsetkiem kobiet w populacji będzie
+wybitnie subiektywna. Dla jednych ekspertów różnica 180 ±13 kobiet,
+to będzie dużo, a dla innych to będzie ciągle za mało.
+Powiązanie rzadkości z prawdopodobieństwem i wykorzystanie modeli statystycznych
+pozwala na odpowiedź obiektywną.
 
-```{r rwcWeight, fig.cap="Rozkład wagi zawodników"}
-q1 <- ggplot(r, aes(x=weight)) +
-  geom_vline(xintercept = true.mean.w, colour="forestgreen", size=.4) +
-  geom_histogram(binwidth=2, alpha=.5, fill="steelblue")
-  ##ggtitle("Rozkład wagi zawodników")
-q1
-```
+A skąd znamy prawdopodobieństwa zdarzeń? Do tego właśnie używamy zmiennej losowej
+i rozkładu prawdopodobieństwa zmiennej losowej.
+W tym konkretnym przykładzie jest to zmienna o rozkładzie **dwumianowym** $B(n,p)$, który 
+to rozkład opisuje liczbę $k$
+sukcesów w ciągu $n$ niezależnych prób, z których każda ma stałe prawdopodobieństwo
+sukcesu równe $p$. „Sukcesem” jest wylosowanie kobiety
+z prawdopodobieństwem równym $p=0,9$, zaś liczba prób jest równa $n=200$.
+W każdym dobrym programie statystycznym jest funkcja, która
+obliczy prawdopodobieństwo $k=0,...,n$, tj przyjęcia przez zmienną wartości
+od 0 (wylosowano samych mężczyzn) do $n$ (wylosowano same kobiety). Rysunek
+przedstawia rozkład dwumianowy $B(200, 0{,}9)$ w zakresie [160; 195]. Wartości
+prawdopodobieństw dla $k < 160$ albo $k > 195$ są praktycznie równe zero.
 
+```{r, echo=FALSE}
+# Parametry rozkładu
+n <- 200
+p <- 0.9
 
-**Szacujemy średnią na podstawie dwóch zawodników pobranych losowo**.
+# Dane do wykresu
+x <- 0:n
+prob <- dbinom(x, size = n, prob = p)
+df <- data.frame(Sukcesy = x, Prawdopodobieństwo = prob)
 
-Powtarzamy eksperyment `r sample.size` razy 
-(dwóch bo dla jednego nie obliczymy wariancji).
-
-```{r}
-s02 <- mks(2, wN)
-
-summary(s02)
-mean.s02 <- mean(s02)
-sd.s02 <- sd(s02)
-```
-
-Średnia (średnich z próby) ma wartość `r round(mean.s02, 2)` kilogramów,
-a odchylenie standardowe `r round(sd.s02, 2)` kilogramów.
-Wartość $s/\sqrt{2}$ (odchylenie standardowe podzielone przez pierwiastek kwadratowy 
-z liczebności próby) jest równa `r round(max.err.sd/sqrt(2), 2) `. Zauważmy, że ta wartość
-jest zbliżona do wartości odchylenia standardowego uzyskanego 
-w eksperymencie (`r round(sd.s02, 2)` vs `r round (max.err.sd/sqrt(2), 2) `).
-
-Zauważmy też, że wartość najniższej średniej wyniosła `r min(s02)` kilogramów, zaś najwyższej `r max (s02)` kilogramów.
-Gdybyśmy mieli pecha i wylosowali te skrajnie nieprawdziwe wartości, to mylimy się 
-o `r round(mean.s02 - min(s02), 2)` kilogramów
-na minus lub `r  round(max(s02) - mean.s02, 2)` kilogramów na plus.
-
-**Szacujemy średnią na podstawie 10 zawodników pobranych losowo**.
-
-Powtarzamy eksperyment `r sample.size` razy.
-
-```{r}
-s10 <- mks(10, wN)
-
-summary(s10)
-#sd(s10)
-mean.s10 <- mean(s10)
-sd.s10 <- sd(s10)
-```
-
-Średnia ma wartość  `r round(mean.s10, 2)` kilogramów, a odchylenie standardowe 
-`r round(sd.s10, 2)` kilogramów.
-Wartość $s/\sqrt{10}$ jest równa `r round(max.err.sd/sqrt(10), 2)`.
-
-**Szacujemy średnią na podstawie 40 zawodników pobranych losowo**.
-
-Uwaga: 40 zawodników to `r round (40/wN *100, 1)`% całości. 
-Powtarzamy eksperyment `r sample.size` razy.
-
-```{r}
-s40 <- mks(40, wN)
-summary(s40)
-##sd(s40)
-mean.s40 <- mean(s40)
-sd.s40 <- sd(s40)
-
-```
-
-Średnia jest równa `r round(mean.s40, 2)` kilogramów, a odchylenie standardowe `r round(sd.s40, 2)` kilogramów.
-Wartość $s/\sqrt{40}$ jest równa `r round(max.err.sd/sqrt(40), 2)`.
-
-Zauważmy też, że wartość najniższej średniej wyniosła `r min(s40)` kilogramów, zaś najwyższej `r max (s40)` kilogramów.
-Gdybyśmy mieli pecha i wylosowali te skrajnie nieprawdziwe wartości, to mylimy się o `r round(mean.s40 - min(s40), 2)` kilogramów
-na minus lub `r  round(max(s40) - mean.s40, 2)` kilogramów na plus. Niewątpliwie wynik znacznie lepszy niż dla próby
-dwuelementowej.
-
-Podsumujmy eksperyment wykresem rozkładu wartości średnich (por. rysunek \@ref(fig:wagaSrednia)).
-
-```{r wagaSrednia, fig.cap="Rozkład średniej wagi rugbystów w zależności od wielkości próby"}
-all.samples <- data.frame(s02, s10, s40)
-
-error10 <- true.mean.w  * 0.1
-
-p1 <- all.samples %>%
-  pivot_longer(cols = c(s02, s10, s40), names_to = 'k', values_to = 'weight') %>%
-  ggplot(aes(x=weight)) +
-  facet_wrap(~ k) +
-  geom_vline(xintercept = true.mean.w, colour="forestgreen", size=.4) +
-  geom_vline(xintercept = true.mean.w - max.err.sd, colour="red", size=.4) +
-  geom_vline(xintercept = true.mean.w + max.err.sd, colour="red", size=.4) +
-  geom_vline(xintercept = true.mean.w - error10, colour="orange", size=.4) +
-  geom_vline(xintercept = true.mean.w + error10, colour="orange", size=.4) +
-  geom_histogram(binwidth=1, alpha=.5, fill="steelblue")
-  ##ggtitle("rozkład średniej wagi rugbystów w zależności od wielkości próby")
+# Tworzenie wykresu
+p1 <- ggplot(df, aes(x = Sukcesy, y = Prawdopodobieństwo)) +
+  geom_col(fill = "skyblue", color = "navyblue") +
+  ggtitle("Rozkład dwumianowy B(200, 0,9)") +
+  scale_x_continuous(limits = c(160, 195)) +
+  geom_vline(xintercept = 180, color = "red", size = 1) +
+  xlab("Liczba sukcesów") +
+  ylab("Prawdopodobieństwo") #+ theme_minimal()
 p1
+ggsave(p1, file="binom200.png", width = 10)
+```
+:::
+
+## Rozkład normalny
+
+Zmienne losowe mogą przyjmować wartości ze zbioru skończonego (jak zmienna o rozkładzie
+dwumianowym) lub nieskończonego ale przeliczalnego (czyli takiego, którego elementy możemy
+ponumerować, nawet do nieskończoności) albo ze zbioru liczb rzeczywistych. W tym drugim przypadku
+mówimy o zmiennych losowych ciągłych. Dla zmiennych losowych ciągłych nie wyznacza się prawdopodobieństwa
+dla każdej wartości zmiennej, ale możliwe jest określenie prawdopodobieństwa dla każdego przedziału
+liczbowego. Najważniejszym rozkładem w teorii statystyki jest **rozkład normalny**, który jest rozkładem
+zmiennej losowej ciągłej.
+
+**Rozkład normalny** jest określony na całym zbiorze liczb rzeczywistych, czyli
+zmienna losowa o rozkładzie normalnym może przyjąć dowolną wartość rzeczywistą,
+nawet bardzo dużą lub bardzo małą. Dla każdego przedziału
+liczbowego określone jest prawdopodobieństwo przyjęcia przez zmienną wartości z tego przedziału.
+Prawdopodobieństwo punktowe wynosi zero (jak w każdej zmiennej ciągłej).
+Rozkład normalny jest całkowicie zdefiniowany za pomocą dwóch parametrów, średniej
+oraz odchylenia standardowego. Fakt, że zmienna $X$ ma rozkład normalny o wartości średniej
+równej $\mu$ oraz odchyleniu standardowym równym $\sigma$ jest
+symbolicznie zapisywany jako $X \sim N(\mu, \sigma)$.
+Rysunek przedstawia rozkład $N(5, 2)$.
+
+```{r, echo=FALSE}
+mean <- 5
+sd <- 2
+
+# Przedział do zaznaczenia
+x_shaded <- seq(-1, 1, length.out = 100)
+y_shaded <- dnorm(x_shaded, mean = mean, sd = sd)
+shaded_df <- data.frame(x = x_shaded, y = y_shaded)
+
+x_shaded_gr <- seq(4, 6, length.out = 100)
+y_shaded_gr <- dnorm(x_shaded_gr, mean = mean, sd = sd)
+shaded_df_gr <- data.frame(x = x_shaded_gr, y = y_shaded_gr)
+
+# Dane do całej krzywej
+x_vals <- seq(mean - 4*sd, mean + 4*sd, length.out = 1000)
+df <- data.frame(x = x_vals, y = dnorm(x_vals, mean = mean, sd = sd))
+
+# Wykres
+ggplot(df, aes(x = x, y = y)) +
+  geom_line(color = "blue", size = 1) +
+  geom_area(data = shaded_df, aes(x = x, y = y), fill = "red", alpha = 0.5) +
+  geom_area(data = shaded_df_gr, aes(x = x, y = y), fill = "forestgreen", alpha = 0.5) +
+  labs(##title = "Rozkład normalny N(5, 2)",
+       x = "x", y = "gęstość") +
+  theme_minimal()
 ```
 
-**Wnioski z eksperymentu:**
+Zwróćmy uwagę, że oś $OY$ jest oznaczona jako „gęstość” a nie prawdopodobieństwo.
+Prawdopodobieństwo jest bowiem równe polu pod krzywą. Pole pod krzywą **na całej osi liczbowej**,
+tj od minus do plus nieskończoności jest równe 1.
+Pole pod krzywą pomiędzy punktami $x_1$ oraz $x_2$ jest zaś równe prawdopodobieństwu przyjęcia
+wartości z przedziału $[x_1;x_2]$. Na wykresie zaznaczono prawdopodobieństwa przyjęcia
+wartości z przedziału $[-1;1]$ oraz $[4;6]$, które wynoszą odpowiednio 0,021
+oraz 0,3829.
 
-Wartość średnią wyznaczamy na podstawie jakiejś konkretnej **metody**.
-Wydaje się na podstawie powyższych eksperymentów, że z dobrym skutkiem
-możemy jako metodę wykorzystać **średnią z próby**.
+Funkcja, która wyznacza prawdopodobieństwo $P(X < x)$, tj. przyjęcia przez zmienną wartości
+$x$ lub mniejszej nazywa się **dystrybuantą** zmiennej losowej ciągłej. Aby wyznaczyć
+prawdopodobieństwo przyjęcia przez zmienną losową o rozkładzie normalnym wartości
+z przedziału $[x_1;x_2]$ wystarczy wykonać odejmowanie $F(x_2) - F(x_1)$, gdzie
+$F(x)$ oznacza wartość dystrybuanty w punkcie $x$.
+W każdym programie statystycznym a nawet w arkuszach kalkulacyjnych jest funkcja
+obliczająca wartość dystrybuanty rozkładu normalnego.
 
-W ogólności taką metodą, która formalnie jest funkcją elementów z próby, nazywa się
-w statystyce **estymatorem**. Warto to pojęcie zapamiętać. Wnioskujemy
-o wartości nieznanego parametru w populacji posługując się estymatorem.
+Jeżeli
+wylosujemy 1000 liczb z rozkładu normalnego, to należy oczekiwać, że:
 
-Kontynuując wnioski z eksperymentu należy zauważyć, że
-wszystkie średnie-ze-średnich (bez względu na liczebność próby) są zbliżone do wartości
-prawdziwej (to się nazywa **nieobciążoność** estymatora);
-Innymi słowy, jeżeli będziemy oceniać wartość prawdziwej średniej na podstawie próby,
-a naszą ocenę powtórzymy wielokrotnie,
-to średnia będzie zbliżona do wartości prawdziwej (a nie np. niższa czy wyższa).
-Ta cecha jest niezależna od wielkości próby.
+* około 68%
+  z nich będzie znajdować w przedziale $\mu ± \sigma$, tj. średnia ± odchylenie standardowe,
+   ponieważ $P(\mu - \sigma < X < \mu + \sigma) ≈ 0,68$;
+* około 95,5%
+  z nich będzie znajdować w przedziale $\mu ± 2\sigma$, tj. średnia ± dwa odchylenie standardowe,
+   ponieważ $P(\mu - 2\sigma < X < \mu + 2\sigma) ≈ 0,9545$;
+* około 99,7%
+  z nich będzie znajdować w przedziale $\mu ± 3\sigma$, tj. średnia ± trzy odchylenie standardowe,
+  ponieważ $P(\mu - 3\sigma < X < \mu + 3\sigma) ≈ 0,9973$;   
+   
+Otrzymanie wartości normalnej spoza przedziału $\mu ± 3\sigma$ jest teoretycznie możliwe
+ale praktycznie bardzo mało prawdopodobne, ponieważ prawdopodobieństwo to wynosi 0,0027.
+To jest mniej więcej prawdopodobieństwo wyrzucenia 9 orłów pod rząd.
+Otrzymanie wartości $\mu ± 4\sigma$ to już w ogóle abstrakcja, bo wynosi
+około 0,0000633. Coś co się zdarza około sześć razy na 100 tysięcy prób.
+To jest mniej więcej prawdopodobieństwo wyrzucenia 14 orłów pod rząd.
 
-Jeżeli rośnie liczebność próby, to zmienność wartości średniej-w-próbie maleje, co za tym
-idzie  prawdopodobieństwo, że wartość oceniona na podstawie
-średniej z próby będzie zbliżona do wartości szacowanego parametru, rośnie (to się nazywa **zgodność**).
-Co więcej, dobrym przybliżeniem zmienności średniej-w-próbie
-jest prosta formuła $s/\sqrt{n}$ gdzie $n$ jest liczebnością próby a $s$ jest odchyleniem
-standardowym w populacji z której pobrano próbę. 
+Rozkład normalny dobrze opisuje wiele zjawisk występujących zarówno w przyrodzie,
+jak i w naukach społecznych. Przykładami mogą być wzrost, masa ciała, temperatura ciała,
+ciśnienie tętnicze, poziom hemoglobiny i nieskończenie wiele innych. 
 
-Jeżeli mamy dwa różne estymatory służące do oszacowania parametru
-i oba są **nieobciążone** oraz **zgodne**, to który wybrać?
-Ten która ma **mniejszą wariancję**. Taki estymator nazywa się **efektywny**.
+Zmienne losowe $X$ oraz $Y$ są **niezależne** jeżeli znajomość wartości jednej nie zmienia rozkładu drugiej.
+Można to formalnie zapisać jako $P(X≤x,Y≤y)=P(X≤x)⋅P(Y≤y)$ dla wszystkich $x$, $y$.
+Przykładowo, w losowych odstępach czasu mierzymy masę ciała pewnego osobnika.
+Masa ciała raczej nie zmienia się drastycznie.
+Znając masę ciała dla pomiaru $t$, mamy jakieś pojęcie o wartości masy ciała dla pomiaru $t+1$.
+Losowo mierzymy masę ciała dla pewnej dużej grupy osób. 
+Znając wartość pomiaru dla
+osoby $n$, nie mamy absolutnie żadnej informacji na temat osoby $n+1$. Może to być ktoś
+z dużą nadwagą, chudy lub przeciętny.
 
-Estymator zatem powinien być **nieobciążony**, **zgodny** oraz **efektywny** (czyli mieć
-małą wariancję). Można matematycznie udowodnić, że pewien estymator ma tak małą wariancję, że
-niemożliwe jest wynalezienie czegoś jeszcze bardziej efektywnego. Takim estymatorem
-średniej w populacji  jest średnia z próby.
+Zmienne losowe $X_1,...,X_n$ tworzą **n-elementową prostą próbę losową**, jeżeli
+$X_1,...X_n$ są niezależnymi zmiennymi losowymi
+oraz każda zmienna $X_i$, $i=1,...,n$ ma ten sam rozkład.
 
-Konkretną wartość estymatora dla konkretnych wartości próby nazywamy **oceną**
-(parametru).
+**Średnią z próby** nazywamy wielkość $\bar X = \frac{X_1 + ... + X_n}{n}$
 
-## Wiek kandydatów na radnych
+Załóżmu, że zmienna losowa X ma w populacji rozkład $N(\mu, \sigma)$, przy czym nie znamy
+wartości $\mu$ ale znamy wartość $\sigma$ (jest to  mało realistycznie założenie, ale
+od czegoś trzeba zacząć). Wówczas średnia
+z próby ma rozkład $N(\mu, \frac{\sigma}{\sqrt{n}})$.
+
+::: {.example}
+Przykład: Oszacowanie średniej masy ciała w populacji o rozkładzie normalnym
+
+```{r, echo=FALSE}
+## Dane do przykładu
+true.mean <- 82
+sample.n <- 30
+mean <- 82
+sd <- 20.2 / sqrt(sample.n)
+```
+
+Zachodzi przypuszczenie, że w pewnej dużej grupie osób średnia
+masa ciała wynosi `r round(true.mean,1)` kilogramy. 
+Znamy za to prawdziwą wartość odchylenia standardowego
+w tej populacji i wynosi ono $\sigma=20,2$ kilogramy.
+Pobrano 30 osobową próbę losową. 
+Średnia masa ciała w próbie wyniosła 77,9 kilogramów. Czy przypuszczenie
+odnośnie średniej w populacji jest uzasadnione pomimo, że średnia
+w próbie różni się od hipotetycznej średniej o 4,1 kilogramy?
+
+Wiemy, że rozkład średniej z próby
+jest w przybliżeniu normalny $N(\mu, \frac{\sigma}{\sqrt{n}})$. Nasze
+przypuszczenie sprowadza się do hipotezy, że $\mu=82$ kilogramy.
+Żeby tą hipotezę zweryfikować w sposób podobny do tego, który
+zastosowaliśmy w poprzednim przykładzie wystarczy obliczyć prawdopodobieństwo
+przyjęcia przez zmienną o rozkładzie normalnym $N(82, 3{,}688)$
+wartości 77,9 kilogramów **oraz mniejszej** lub 86,1 kilogramy oraz więcej.
+Na rysunku jest to suma czerwonych obszarów.
+
+```{r, echo=FALSE}
+##mean <- 82
+##sd <- sqrt(7.2)
+
+# Przedział do zaznaczenia
+x_shaded <- seq(60, 77.9, length.out = 100)
+y_shaded <- dnorm(x_shaded, mean = mean, sd = sd)
+shaded_df <- data.frame(x = x_shaded, y = y_shaded)
+
+x_shaded_gr <- seq(86.1, 100, length.out = 100)
+y_shaded_gr <- dnorm(x_shaded_gr, mean = mean, sd = sd)
+shaded_df_gr <- data.frame(x = x_shaded_gr, y = y_shaded_gr)
+
+# Dane do całej krzywej
+x_vals <- seq(mean - 4*sd, mean + 4*sd, length.out = 1000)
+df <- data.frame(x = x_vals, y = dnorm(x_vals, mean = mean, sd = sd))
+
+# Wykres
+ggplot(df, aes(x = x, y = y)) +
+  geom_line(color = "blue", size = 1) +
+  geom_area(data = shaded_df, aes(x = x, y = y), fill = "red", alpha = 0.5) +
+  geom_area(data = shaded_df_gr, aes(x = x, y = y), fill = "red", alpha = 0.5) +
+  labs(##title = "Rozkład normalny N(5, 2)",
+       x = "x", y = "gęstość") +
+  theme_minimal()
+tail1 <- pnorm(77.9,82,sd)
+tail2 <- 1 - pnorm(86.1,82,sd)
+tail12 <- tail1 + tail2
+
+sdx <- 20.2 / sqrt(300)
+tail1_x <- pnorm(77.9,82,sdx)
+tail2_x <- 1 - pnorm(86.1,82,sdx)
+tail12_x <- tail1_x + tail2_x
+```
+
+To prawdopodobieństwo jest równe `r tail1` + `r tail2` =  `r tail12`.
+Tak wysokie prawdopodobieństwo trudno nazwać zdarzeniem rzadkim. Wniosek
+zatem jest taki, że nie ma podstaw do twierdzenia iż średnia masa ciała
+w tej grupie jest różna od 82 kilogramów. 
+
+A gdybyśmy zwiększyli próbę dziesięciokrotnie do 300 osób? Wówczas rozkład średniej
+z próby jest rozkładem normalnym o średniej -- tak jak poprzednio -- 82 kilogramy,
+ale ze znacznie mniejszym odchyleniem standardowym 
+równym $20{,}2\sqrt{300} \approx `r round(sdx, 3)`$. Oczywiście prawdopodobieństwo
+przyjęcia przez tę zmienną wartości mniejszej od 77,9 
+lub większej 86,1 kilogramów też jest mniejsze i wynosi
+`r tail1_x` + `r tail2_x` =  `r tail12_x`. Zwiększenie próby powoduje, że wyciągamy
+inny wniosek: średnia w populacji raczej jest różna od 82 kilogramów. 
+Wraz ze wzrostem liczebności próby test jest coraz bardziej czuły
+w tym sensie że coraz mniejsza różnica skutkuje **zdarzeniem rzadkim**.
+
+:::
+
+## Centralne twierdzenie graniczne, rozkłady t-Studenta i Chi-kwadrat
+
+Rozkład normalny nie tylko dobrze opisuje rozkład średniej z próby, ale także wiele innych rozkładów zmiennych losowych, w tym
+rozkładów nieznanych:-). Jest to drugi powód — obok jego powszechności
+w otaczającym nas świecie — dla którego rozkład normalny
+jest najważniejszym rozkładem w teorii statystyki matematycznej.
+
+Fundamentalne znaczenie dla wnioskowania statystycznego ma 
+**Centralne Twierdzenie Graniczne**, które mówi, że
+średnia z $n$-elementowej próby losowej, pobranej z dowolnego rozkładu 
+o średniej  $\mu$
+oraz odchyleniu standardowym $\sigma$, ma przybliżony rozkład 
+normalny $N(\mu, \frac{\sigma}{\sqrt{n}})$ oraz, że
+przybliżenie to jest tym dokładniejsze im większa jest wartość $n$, czyli 
+liczebność próby. W praktyce dla $n>30$ można już korzystać
+z rozkładu normalnego jako dobrego przybliżenia rozkładu 
+średniej z próby $\bar X$.
+
+Wariancją z próby nazywamy **statystykę** określoną wzorem:
+
+\begin{equation}
+s^2 =  \frac{\text{suma kwadratów odchyleń od średniej}}{n-1}
+\end{equation}
+
+Zwróćmy uwagę że w mianowniku jest $n-1$, a nie $n$, jak w „normalnej” 
+wariancji (tj. wariancji dla całej populacji).
+Przykładowo w arkuszu Excel do obliczenia wariancji dla całej populacji należy stosować
+`var.p` a dla obliczenia wariancji z próby `var.s`. W przypadku
+korzystania z Arkusza Google używamy odpowiednio `var.p` oraz `var`. 
+
+Pierwiastek kwadratowy z wariancji z próby nazywamy
+odchyleniem standardowym z próby.
+Jeżeli
+chcemy policzyć odchylenie standardowe to używamy oczywiście funkcji zaczynających się
+od `stdev` zamiast `var`.
+
+Załóżmy, że losujemy próbę z populacji, o której wiemy, że ma rozkład
+normalny o nieznanej wartości $\mu$ oraz nieznanej wartości $\sigma$. 
+Wówczas zmienna losowa $T$ określona wzorem:
+
+\begin{equation}
+T =  \frac{\bar X - \mu}{s/\sqrt{n}}
+\end{equation}
+
+ma rozkład $t$-Studenta z $n-1$ stopniami swobody. 
+Przy czym **liczba stopni swobody**
+to barokowa nazwa jedynego parametru tego rozkładu, który jest równy
+liczebności próby pomniejszonej o jeden.
+Im mniejsza liczebność próby, tym rozkład $t$-Studenta bardziej różni się od rozkładu normalnego.
+Jeżeli $n\geq 30$ to rozkład $t$-Studenta można dobrze przybliżyć standardowym
+rozkładem normalnym.
+Rysunek przedstawia porównanie rozkładu normalnego $N(5,2)$ z rozkładem
+$t$-Studenta o 4 stopniach swobody, co odpowiada nierealistycznie śmiesznie małej próbie 
+o liczebności $n=5$.
+
+```{r, echo=FALSE}
+
+# Parametry rozkładu
+mu <- 5
+sigma <- 2
+df <- 4
+
+# Zakres osi X
+x_vals <- seq(mu - 4*sigma, mu + 4*sigma, length.out = 500)
+
+# Dane do wykresu
+dane <- data.frame(
+  x = x_vals,
+  Normalny = dnorm(x_vals, mean = mu, sd = sigma),
+  TStudent = dt((x_vals - mu) / sigma, df = df) / sigma  # przeskalowanie!
+)
+
+# Konwersja do długiego formatu
+dane_long <- pivot_longer(dane, cols = c("Normalny", "TStudent"),
+                          names_to = "Rozkład", values_to = "Gęstość")
+
+# Wykres
+ggplot(dane_long, aes(x = x, y = Gęstość, color = Rozkład)) +
+  geom_line(size = 1.1) +
+  labs(title = "Rozkład normalny vs. rozkład t-Studenta",
+       x = "x", y = "Gęstość") +
+  theme_minimal()
+
+## Prawdopodobieństwo dla \mu +/- 3\sigma
+normalp <- 1- 2 * pnorm(-6,0,2)
+studentp <- 1- 2 *pt(-6/2, 4)
+```
+
+Przyjęcie przez zmienną o rozkładzie $N(5,2)$ wartości z przedziału
+$5±3\sigma$ wynosi `r round(normalp,4)`.  Dla 4 stopni swobody prawdopodobieństwo przyjęcia 
+przez zmienną o rozkładzie t-Studenta wartości z tego samego przedziały
+wynosi zaś `r round(studentp,4)`
+
+
+::: {.example}
+Przykład: Oszacowanie średniej masy ciała w populacji o dowolnym rozkładzie
+
+```{r, echo=FALSE}
+T.value <- (77.9 - true.mean)/(20.2/sqrt(sample.n))
+tail1t_x <- pt(T.value, df=30)
+#tail2t_x <- 1 - pt(T.value, df=30)
+tail12t_x <- tail1t_x + tail1t_x
+```
+
+Zachodzi przypuszczenie, że w pewnej dużej grupie osób średnia
+masa ciała wynosi `r round(true.mean,1)` kilogramy. 
+Pobrano 30 osobową próbę losową. 
+Średnia masa ciała w próbie wyniosła 77,9 kilogramów, odchylenie standardowe
+w próbie jest równe $s=20,2$ kilogramów. Czy przypuszczenie
+odnośnie średniej w populacji jest uzasadnione pomimo, że średnia
+w próbie różni się od hipotetycznej średniej o 4,1 kilogramy?
+
+Nie znamy konkretnego kształtu rozkładu, z którego pobrano **dużą próbę**,
+ale na mocy Centralnego Twierdzenia Granicznego możemy przyjąć, że rozkład średniej
+z próby jest zbliżony do rozkładu normalnego; za nieznaną wartość
+$\sigma$ przyjmiemy wartość $s$ (dlaczego wyjaśniono w następnym punkcie).
+
+Obliczamy wartość statystyki $T$, która 
+wynosi `r round(T.value,3)`. 
+Jakie jest prawdopodobieństwo przyjęcia przez zmienną $T$ wartości
+`r round(T.value,3)` lub mniejszej 
+albo `r -round(T.value,3)` i większej? Prawdopodobieństwo
+to wynosi `r tail1t_x` + `r tail1t_x` = `r tail12t_x`.
+Tak wysokie prawdopodobieństwo trudno nazwać zdarzeniem rzadkim. 
+Nie ma podstaw do twierdzenia,
+iż średnia masa ciała w badanej grupie jest różna od 82 kilogramów.
+
+:::
+
+Częstym zabiegiem w statystyce jest policzenie sumy kwadratów odchyleń czegoś
+od czegoś. Wariancja może być przykładem zastosowania tego zabiegu, ale
+jest wiele innych współczynników wykorzystujących ten *trick*.
+
+Jeśli $Z_1, Z_2,...,Z_n$ są niezależnymi zmiennymi losowymi, 
+z których każda ma rozkład normalny $N(0,1)$, to zmienna losowa:
+
+\begin{equation}
+χ^2 = Z_1^2 + Z_2^2 +⋯+Z_n^2
+\end{equation}
+ma rozkład chi-kwadrat (albo $χ^2$) z $n$ stopniami swobody, 
+gdzie $n$ to liczba sumowanych zmiennych. Cały ten rozkład o dziwnej nazwie może się
+wydać mocno teoretyczny i przez to zupełnie nieprzydatny. Rozkład normalny
+o średniej zero i odchyleniu standardowym jeden? Co w realnym
+świecie ma taki rozkład? Nie ma nic bardziej mylnego, o czym świadczy kolejny przykład.
+
+::: {.example}
+Przykład: Oszacowanie skuteczności terapii
+
+Zastosowano trzy sposoby uśmierzenia bólu w trzech grupach losowo wybranych 
+pacjentów. Po zastosowanej terapii pacjenci ocenili czy ich stan się
+poprawił (Poprawa) czy się nie poprawił (Brak). 
+Rezultaty przedstawiono w tabeli.
+
+```{r, echo=FALSE}
+wyniki_terapii <- data.frame(
+  Terapia = c('A', 'B', 'C', 'Razem'),
+  Poprawa = c(11, 15, 9, 35),
+  Brak = c(5, 3, 11, 19),
+  Razem = c(16, 18, 20, 54)
+)
+kable(wyniki_terapii)
+```
+
+Przypuszczamy, że wszystkie trzy terapie dają ten sam wynik. Jak to
+zweryfikować? No najlepiej kierując się zdrowym rozsądkiem. 
+
+Odsetek tych, którym się poprawiło bez względu na zastosowaną metodę
+wynosi $35/54 \cdot 100 = 64{,}8$%. Odsetek tych, którym się
+nie poprawiło jest równy $19/54 \cdot 100 = 35,2$%.
+To samo można wyrazić w języku prawdopodobieństwa:
+prawdopodobieństwo, że terapia przyniesie poprawę, wynosi 0,648,
+a prawdopodobieństwo, że nie przyniesie poprawy – 0,352.
+Gdyby zastosowane
+terapie nie różniły się skutecznością należałoby oczekiwać tego samego 
+prawdopodobieństwa poprawy/braku poprawy dla każdej z porównywanych terapii.
+
+Jeżeli zatem prawdopodobieństwo poprawy wynosi 0,648 a metodę A zastosowano
+do 16 pacjentów, to należałoby oczekiwać $0,648 \cdot 16 \approx 10,4$
+pacjentów, którzy ocenili że ich stan się poprawił. Dla metody B będzie
+to analogicznie $0,648 \cdot 18 \approx 11{,}7$, zaś dla metody C
+$0,648 \cdot 20 \approx 13{,}0$. 
+Wszystkie te „oczekiwane” liczebności zestawiono
+w tabeli
+
+```{r, echo=FALSE}
+poprawa_total <- (11 + 15 + 9) / (16 + 18 + 20)
+brak_popr <- 1 - poprawa_total
+wyniki_terapii_o <- wyniki_terapii |>
+  mutate (Poprawa.O = poprawa_total * Razem,
+          Brak.O = brak_popr * Razem,
+          diff.bpop = (Brak - Brak.O)^2/Brak.O,
+          diff.pop = (Poprawa - Poprawa.O)^2/Poprawa.O
+          )
+wyniki_terapii_oo <- wyniki_terapii_o |>
+  select (Terapia, Poprawa.O, Brak.O, Razem)
+
+kable(wyniki_terapii_oo, digits = 2)
+
+wyniki_terapii_o <- wyniki_terapii_o |>
+filter (Terapia != 'Razem') |> select(diff.bpop, diff.pop)
+chi2 <- sum(wyniki_terapii_o$diff.bpop) + sum(wyniki_terapii_o$diff.pop)
+prop.chi2 <- pchisq(chi2, 2, lower.tail = FALSE)
+```
+
+Tabela przedstawia idealne liczebności, wynikające z przyjęcia założenia
+że terapie A, B oraz C dają ten sam rezultat i w związku z tym prawdopodobieństwo
+uzyskania/nie uzyskania poprawy w każdej z nich jest takie same. Ponieważ
+jak widać z pierwszej tabeli faktycznie zaobserwowane liczebności są inne
+należy teraz ocenić czy zaobserwowane różnice są wyłącznie rezultatem błędu
+statystycznego czy też mają bardziej systematyczny charakter.
+
+Do tej oceny można wykorzystać różnice pomiędzy wartością faktycznie zaobserwowaną
+(pierwsza tabela) oraz wartością **oczekiwaną** gdyby przypuszczenie co do 
+tej samej skuteczności terapii było prawdziwe (druga tabela). Im suma tych różnic
+jest większa tym gorzej dla przypuszczenia o tej samej skuteczności.
+
+Problem w tym, że suma różnic zawsze będzie równa zeru, bo różnice na plus
+oraz na minus się dokładnie wyzerują bez względu jak duże będą co do bezwzględnej
+wielkości. Na szczęście udowodniono, że suma kwadratów odchyleń:
+
+\begin{equation}
+χ2 = \sum \frac{(\text{wartość oczekiwana} - \text{wartość faktyczna})^2}{\text{wartość oczekiwana}}
+\end{equation}
+ma rozkład $χ2$ z $(m-1)(n-1)$ stopniami swobody, gdzie $m$ jest liczbą wierszy
+a $n$ jest liczbą kolumn tabeli (bez wiersza/kolumny „razem”). 
+
+Wartość sumy $χ2$ wynosi `r round(chi2, 2)`. Liczba stopni swobody zaś 
+wynosi $(3 -1)\cdot(2-1) = 2$. Jak zawsze rzadkość jest przesłanką za odrzuceniem
+hipotezy zerowej. Zwróćmy uwagę, że kwadraty odchyleń mogą być tylko dodatnie
+-- im większe tym gorzej (dla hipotezy zerowej), zatem należy teraz tylko ustalić
+jakie jest prawdopodobieństwo że zmienna $χ2$ przyjmie wartość większą
+od `r round(chi2, 2)`. W każdym programie statystycznym, a nawet
+w arkuszach kalkulacyjnych są funkcje obliczające stosowne prawdopodobieństwo.
+W naszym przykładzie wynosi ono `r prop.chi2`.
+
+Jeżeli przyjmiemy, że jak coś się zdarza 1 razy na 100 lub mniej to jest rzadkie; to
+nie ma podstaw do odrzucenia przypuszczenia że terapie A, B i C mają
+identyczną skuteczność. Natomiast jeżeli nieco poluzujemy nasze kryterium
+i przyjmiemy że jak coś zdarza 5 razy na 100 lub mniej to jest rzadkie to
+wtedy wniosek jest inny: skuteczność terapii A, B i C istotnie się różni.
+
+:::
+
+
+## Estymacja punktowa i estymacja przedziałowa
+
+**Wnioskowanie** to dział statystyki, który zajmuje się wyciąganiem wniosków o całej populacji
+na podstawie próby losowej. Jednym ze sposobów wnioskowania jest **estymacja**
+zwana także szacowaniem.
+
+Na marginesie, uwaga językowa:
+w języku polskim **szacowanie**, to przybliżone określanie wartości jakiejś wielkości przy posiadaniu niepełnych danych,
+występowania zakłóceń lub stosowaniu
+uproszczonego modelu opisującego kształtowanie się tej wielkości.
+
+Dowolną funkcję zmiennych tworzących próbę losową $f(X_1,...,X_n)$ nazywamy **statystyką**.
+Przykładami statystyk jest średnia z próby $\bar X$, wariancja z próby $s^2$
+albo wskaźnik struktury z próby.
+Statystyka z próby losowej, która służy do **szacowania** wartości nieznanego
+parametru populacji nazywana jest **estymatorem**. Przykładowo estymatorem średniej jest średnia z próby.
+
+Każdy estymator jest zmienną losową a jego wartość (ocena parametru) zależy od wybranej próby.
+Dla jednej próby ocena może być bliska wartości prawdziwej, a dla innej próby różnica
+między oceną a prawdziwą wartością może być większa.
+
+Estymator $\hat E$ parametru $e$ nazywamy **nieobciążonym**, jeżeli wartość średnia
+estymatora jest równa wartości szacowanego parametru.
+Własność tę można intuicyjnie zinterpretować w następujący sposób:
+gdyby powtórzyć losowanie próby $k$ razy i dla każdej próby obliczyć wartość
+estymatora $\hat e_1, \hat e_2,…,\hat e_k$, to średnia z tych wartości
+$\bar{\hat{e}}$ zbliżałaby się do $e$, jeżeli $k$ jest duże.
+
+Estymator $\hat E$ parametru $e$ nazywamy **zgodnym**, jeżeli wraz ze wzrostem liczebności próby prawdopodobieństwo,
+że estymator przyjmie wartości bliskie prawdziwej wartości parametru $e$, dąży do 1.
+Innymi słowy im większa liczebność próby $n$, tym dokładniejsze są oszacowania parametru $e$
+ponieważ estymator
+coraz silniej skupia się wokół prawdziwej wartości.
+
+Jeżeli mamy dwa różne estymatory służące do oszacowania tego samego parametru
+i oba są **nieobciążone** oraz **zgodne**, to wybieramy ten, który ma mniejszą wariancję.
+Estymator o najmniejszej wariancji nazywamy **efektywnym**.
+
+Dobry estymator powinien więc spełniać trzy kluczowe własności: być
+**nieobciążony**, **zgodny** oraz **efektywny** (czyli charakteryzować się
+możliwie najmniejszą wariancją).
+
+Przykładowo można matematycznie wykazać, że dla estymacji średniej w populacji estymatorem
+o minimalnej możliwej wariancji jest **średnia arytmetyczna z próby**.
+
+Są dwa rodzaje estymacji: **estymacja punktowa** oraz **estymacja przedziałowa**.
+Estymacja punktowa polega na podaniu jednej liczby jako przybliżonej wartości szacowanego parametru populacji.
+Tą jedną liczbą jest oczywiście wartość
+estymatora (nieobciążonego, zgodnego i efektywnego) obliczona dla pobranej próby.
+Wadą estymacji punktowej jest brak oszacowania błędu estymacji, co oznacza, że
+nie wiemy jak bardzo możemy się mylić.
+
+Estymatorem punktowym średniej jest średnia z próby, a estymatorem
+punktowym proporcji/ryzyka jest proporcja/ryzyko z próby.
+
+**Estymacja przedziałowa** polega na wyznaczeniu przedziału wartości, w którym z określonym **poziomem ufności** znajduje
+się rzeczywista wartość parametru populacji.
+Choć potocznie myślimy tu o prawdopodobieństwie, formalnie poprawniej jest mówić o **poziomie ufności**,
+który wyraża stopień pewności związanej z procedurą estymacji, a nie z samym parametrem.
+
+**Poziom ufności** to miara określająca, jak często przedziały wyznaczane tą samą metodą
+będą zawierały prawdziwą wartość parametru,
+gdyby estymację powtarzać wielokrotnie. Jest on wyrażany w procentach, np. 95%.
+Określenie „95% przedział ufności” oznacza, że w długiej serii losowań próby
+i budowania takich przedziałów — około 95 z 100 przedziałów będzie
+zawierać rzeczywistą wartość parametru, a pozostałe 5 – nie.
+
+Zamiast „95% przedział ufności zawiera prawdziwą wartość parametru” mówi się
+„na poziomie ufności równym 95%
+przedział zawiera prawdziwą wartość parametru”. 
+Z jakiegoś powodu poziom ufności oznacza się symbolicznie jako $1-\alpha$.
+
+Ideę konstruowania 
+przedziałów ufności zilustrujemy na przykładzie pobrania próby losowej 
+z rozkładu normalnego.
+Przypomnijmy, że jeżeli próba $X_1,...,X_n$ została pobrana z rozkładu
+normalnego $N(\mu, \sigma)$, to wówczas zmienna losowa $T$ określona wzorem:
+
+\begin{equation}
+T =  \frac{\bar X - \mu}{s/\sqrt{n}}
+\end{equation}
+ma rozkład $t$-Studenta z $n-1$ stopniami swobody. Skoro tak, to możliwe
+jest wyznaczenie symetrycznego przedziału ufności $(-t_0, t_0)$, takiego że
+będzie on zawierał 95%  wartości zmiennej $T$, 
+co można zapisać jako 
+(przypominamy, że symbol $P(...)$ oznacza prawdopodobieństwo):
+\begin{equation}
+P(-t_0 < \frac{\bar X -\mu}{s/\sqrt{n}} < t_0 ) = 0{,}95
+\end{equation}
+albo po elementarnym przekształceniu:
+\begin{equation}
+P(\bar X -t_0 s/\sqrt{n} < \mu < \bar X + t_0 s/\sqrt{n} ) = 0{,}95
+\end{equation}
+Ideę przedstawiono na rysunku.
+
+```{r, echo=FALSE}
+# Parametry
+df <- 5  # stopnie swobody
+alpha <- 0.05
+t_crit <- qt(1 - alpha/2, df)  # wartość krytyczna t
+
+# Tworzenie ramki danych
+x <- seq(-4, 4, length.out = 1000)
+y <- dt(x, df)
+data <- data.frame(x = x, y = y)
+
+# Oznaczenie obszaru przedziału ufności (95%)
+data$in_ci <- ifelse(x > -t_crit & x < t_crit, "CI", "Outside")
+
+# Wykres
+ggplot(data, aes(x = x, y = y)) +
+  geom_line(size = 1) +
+  geom_area(data = subset(data, in_ci == "CI"),
+            aes(fill = in_ci), alpha = 0.4) +
+  ##geom_vline(xintercept = c(-t_crit, t_crit), linetype = "dashed", color = "red") +
+  geom_segment(aes(x = -t_crit, xend = -t_crit, 
+                 y = 0, yend = dt(-t_crit, df)) ) +
+geom_segment(aes(x = t_crit, xend = t_crit, 
+                 y = 0, yend = dt(t_crit, df)) ) +
+  ##
+  annotate("text", x = 0, y = 0.15, label = "95%" ) +
+  annotate("text", x = -3.3, y = 0.03, label = "2,5%" ) +
+  annotate("text", x = +3.3, y = 0.03, label = "2,5%" ) +
+  ##
+  annotate("text", x = -t_crit, y = -0.03,
+           #label = round(-t_crit, 2),
+           label="-t₀",
+           vjust = -0.5, hjust = 1, color = "red") +
+  annotate("text", x = t_crit, y = -0.03,
+           #label = round(t_crit, 2),
+           label="t₀",
+           vjust = -0.5, hjust = 0, color = "red") +
+  labs(#title = "95% Przedział ufności w rozkładzie t-Studenta (df = 5)",
+       #subtitle = paste0("Granice: ±", round(t_crit, 2)),
+       x = "t", y = "gęstość") +
+  ##scale_fill_manual(values = c("CI" = "skyblue")) +
+  ##theme(legend.position = "none") +
+  scale_fill_manual(values = c("CI" = "skyblue"), guide = "none") +
+  theme_minimal()
+```
+
+Oczywiście w praktyce nie liczmy końców przedziałów „na piechotę”.
+Każdy porządny program statystyczny policzy to za nas. 
+Powyższe rozważania mają jednak na celu zrozumienie samej metody.
+
+W estymacji przedziałowej istnieje zależność między precyzją szacowania (określaną przez długość przedziału), a wiarygodnością szacowania (czyli poziomem ufności).
+Precyzja szacowania zależy także od zmienności populacji generalnej ($s$) oraz wielkości
+próby $n$. Im wyższy jest poziom ufności tym przedział będzie szerszy.
+Im większa będzie liczebność próby tym będzie on węższy. Najczęściej przyjmowanym
+w praktyce poziomem ufności jest 0,95, ale można przyjąć też 0,9 albo 0,99.
+Programy komputerowe domyślnie przyjmują 0,95.
+
+
+## Testowanie hipotez
+
+Wiele analiz statystycznych polega na porównaniu. Przykładowo w przykładzie
+dotyczącym odsetka kobiet w populacji porównywaliśmy odsetek postulowany z tym
+który otrzymaliśmy w próbie, a w przykładzie dotyczącym średniej masy ciała
+porównywaliśmy hipotetyczną średnią masę ciała ze średnią z próby.
+Kolejnym przykładem może być sprawdzenie czy średnia wieku w dwóch populacjach
+jest równa. Załóżmy, że mamy dwie próby pochodzące z pewnych populacji 
+mężczyzn 
+(średnia wieku 46,1 lat)
+oraz kobiet (45,2 lata). Różnica wynosi 1,9 lat i może być spowodowana błędem przypadkowym
+(tj. gdybyśmy wylosowali jeszcze raz dwie próby, to wynik byłby zupełnie 
+odmienny, np. 45,8 vs 45,9) i/lub wynikać z tego, że faktycznie mężczyźni
+są przeciętnie starsi od kobiet.
+W każdej z tego typu sytuacji stosujemy metodę zwaną **testem statystycznym**.
+
+Test statystyczny to procedura składająca się z następujących kroków:
+
+1. Stawiamy hipotezę zerową ($H_0$) i alternatywną ($H_1$).
+
+2. Wybieramy odpowiednią **statystykę testu**. 
+
+3. Obliczamy wartość **statystyki testu**, oraz prawdopodobieństwo $p$
+   otrzymania tej wartości lub większej.
+   
+4. Ustalamy poziom istotności $\alpha$.
+
+5. Wnioskujemy: jeżeli $p < \alpha$ należy odrzucić $H_0$; w przeciwnym
+   wypadku nie ma do tego podstaw.
+
+Test zaczyna się od 
+postawienia **hipotezy**, która jest pewnym przypuszczeniem odnośnie badanego
+zjawiska. Jest to tak zwana  hipoteza zerowa (oznaczana symbolicznie jako $H_0$),
+która zwykle zakłada, że nie ma efektu, 
+różnicy ani związku między badanymi zjawiskami.
+Dla przykładu pobrano dwie próby losowe: jedną z populacji kobiet, a drugą z populacji mężczyzn.
+Przypuszczamy, że
+średni wiek w populacji kobiet i mężczyzn różni się,
+jednak hipotezę formułujemy w postaci $\mu_{m} = \mu_{k}$,
+a nie $\mu_{m} \neq \mu_{k}$
+(gdzie $\mu_{m}$, $\mu_{k}$ to odpowiednio średni wiek mężczyzn i kobiet).
+
+Następnie należy postawić **hipotezę alternatywną**,
+którą może być proste zaprzeczenie hipotezy zerowej ($\mu_{m} \ne \mu_{k}$), lub która może być
+bardziej szczegółowa, jeżeli dysponujemy jakimiś pozastatystycznymi
+informacjami (np. że średni wiek kobiet nie może być większy 
+od średniego wieku mężczyzn, tzn. $\mu_{k} < \mu_{m}$).
+Jeżeli hipoteza alternatywna ma postać zaprzeczenia hipotezy zerowej, to
+test nazywamy **dwustronnym**. Jeżeli hipoteza alternatywna określa, że coś jest większe lub
+mniejsze od czegoś a nie, że jest różne od czegoś, to
+test nazywamy **jednostronnym**.
+
+Z powyższego wynika, że chcemy udowodnić prawdziwość hipotezy alternatywnej 
+poprzez stwierdzenie, że hipoteza zerowa jest fałszywa. 
+Dlaczego postępujemy w ten sposób, a nie bezpośrednio dowodzimy
+prawdziwości $H_0$ – wyjaśnimy za chwilę.
+
+Hipotezy weryfikujemy za pomocą **statystykę testowej** czyli zmiennej losowej,
+której rozkład prawdopodobieństwa **jest znany** przy założeniu, że 
+hipoteza zerowa jest prawdziwa.
+Konkretna postać statystyki testowej zależy od tego, co jest przedmiotem testowania, 
+od wielkości próby oraz ewentualnie od kilku dodatkowych detali.
+Jaką konkretną statystykę testu  wybrać ustalamy konsultując się z podręcznikiem statystyki, 
+np. z tą książką.
+
+Kontynuując przykład, nietrudno się domyślić, że **statystyką testową** w teście 
+różnicy średnich jest różnica średnich w próbie, tj.  $\bar x_m - \bar x_k$,
+gdzie  $\bar x_m$ oznacza średnią dla próby mężczyzn, 
+a $\bar x_k$ -- średnią dla próby kobiet.
+Dokładniej mówiąc, jest to **zmodyfikowana różnica**, która uwzględnia liczebność próby oraz zmienność obu populacji. Dlatego faktyczna postać formuły obliczającej statystykę testową jest bardziej złożona niż prosta różnica  $\bar x_m - \bar x_k$. Załóżmy, że otrzymana
+wartość statystyki testu (**zmodyfikowanej różnicy**) wynosi $t^*$ 
+(taką informację oczywiście odczytujemy z wydruku programu komputerowego, nie liczymy
+niczego „na piechotę” albo „w arkuszu”).
+
+Konsultując się z teorią wnioskowania
+statystycznego ustalamy, że
+przy założeniu prawdziwości hipotezy zerowej $H_0$, statystyka testowa
+ma rozkład $t$-Studenta (oznaczmy ją $T$; 
+jeżeli $\bar x_m > \bar x_k$ to $T>0$, a jeżeli $\bar x_m < \bar x_k$, to $T<0$). 
+Duże wartości tej statystyki, które pojawiają się 
+z coraz mniejszym prawdopodobieństwem, przemawiają na korzyść hipotezy alternatywnej, 
+natomiast wartości bliskie zeru wspierają hipotezę zerową. 
+
+Brzmi znajomo? Coraz większa różnica pomiędzym $\bar x_m$ a $\bar x_k$, skutkująca
+coraz większą wartością statystyki $T$, jest zdarzeniem
+coraz rzadszym. Należy obliczyć prawdopodobieństwo $p$,
+odpowiadające wystąpieniu różnicy, 
+którą otrzymaliśmy, lub jeszcze większej. Jeżeli test jest dwustronny
+zakładamy, że różnica może być na plus lub na minus, tj. 
+obliczamy prawdopodobieństwo tego, że $T<-t^*$ lub $T>t^*$.
+Jeżeli test jest
+jednostronny zakładamy tylko różnice na plus lub na minus (w zależności od
+postaci hipotezy alternatywnej). Dla testu prawostronnego będzie
+to prawdopodobieństwo tego, że $T > t^*$.
+
+Należy się teraz zdecydować na konkretny poziom **rzadkości**, który
+świadczy przeciwko hipotezie zerowej. Poziom ten nazywa się
+ **poziomem istotności**.  Określa on, jak często
+możemy się pomylić, **odrzucając hipotezę zerową, która jest prawdziwa**.
+Poziom istotności jest symbolicznie oznaczany jako $\alpha$.
+Przyjmując 
+$\alpha=0{,}05$, zakładamy, że w 5 na 100 przypadków możemy popełnić błąd 
+odrzucenia prawdziwej hipotezy zerowej. Jest to najczęściej stosowana w praktyce
+wartość $\alpha$.  Graficzną interpretację testu dwustronnego oraz
+jednostronnego przedstawiono na rysunku.
+
+
+```{r}
+## ChatGPS (poprawiony)
+alpha <- 0.05
+df_t <- 18         # stopnie swobody dla t-Studenta
+x_lim <- c(-4, 4)
+n_pts <- 5000
+
+t_star <- 2.1      # przykładowa wartość obserwowana
+
+# Krytyczne wartości dla testu dwustronnego
+t_upper <- qt(1 - alpha/2, df = df_t)
+t_lower <- -t_upper
+
+# Dane do rozkładu t
+x <- seq(x_lim[1], x_lim[2], length.out = n_pts)
+dens <- dt(x, df = df_t)
+df <- data.frame(x = x, y = dens)
+
+# --------- DWUSTRONNY TEST -----------
+df$shade_two <- ifelse(df$x <= t_lower | df$x >= t_upper, df$y, NA)
+df$p_area <- ifelse(df$x >= t_star, df$y, NA)  # obszar do p dla prawostronnego ogona
+df$p_area_x <- ifelse(df$x < -t_star, df$y, NA)  # obszar do p dla prawostronnego ogona
+
+p_two <- ggplot(df, aes(x, y)) +
+  geom_line(size = 0.8) +
+  geom_area(aes(y = p_area), na.rm = TRUE, alpha = 0.4, fill = "red") +
+  geom_area(aes(y = p_area_x), na.rm = TRUE, alpha = 0.4, fill = "red") +
+  annotate("text", x = 1.8, y = -0.02,
+           label = expression(t^"*"), 
+           color = "red") +
+  annotate("text", x = -1.8, y = -0.02,
+           label = expression(-t^"*"), 
+           color = "red") +
+  annotate("segment", 
+           x = 0, xend = 2.6,
+           y = 0.09, yend = 0.01,
+           arrow = arrow(length = unit(0.2,"cm")),
+           color = "red") +
+  annotate("segment", 
+           x = 0,  xend = -2.6,
+           y = 0.09, yend = 0.01,
+           arrow = arrow(length = unit(0.2,"cm")),
+           color = "red") +
+  annotate("text", x = -0.3, y = 0.1,
+           label = "α=0,05", color = "red", hjust = 0) +
+  labs(
+    title = 'Test dwustronny',
+    x = "T", y = "gęstość"
+  ) +
+  theme_minimal()
+##p_two 
+
+p_one <- ggplot(df, aes(x, y)) +
+  geom_line(size = 0.8) +
+  geom_area(aes(y = p_area), na.rm = TRUE, alpha = 0.4, fill = "red") +
+  annotate("text", x = 1.8, y = -0.02,
+           label = expression(t^"*"), 
+           color = "red") +
+  annotate("segment", 
+           x = 0, 
+           xend = 2.6,
+           y = 0.09, 
+           yend = 0.01,
+           arrow = arrow(length = unit(0.2,"cm")),
+           color = "red") +
+  annotate("text", x = -0.3, y = 0.1,
+           label = "α=0,05", color = "red", hjust = 0) +
+  labs(
+    title = "Test jednostronny",
+    #subtitle = ""
+    x = "T", y = "gęstość"
+  ) +
+  theme_minimal()
+##p_one 
+##
+ggarrange(p_one, p_two, ncol = 2, nrow = 1)
+```
+
+Ale jest jeszcze drugi przypadek popełnienia błędu: 
+**nie odrzucamy hipotezy zerowej, mimo że jest ona fałszywa**. W testach
+statystycznych nie określa się prawdopodobieństwa popełnienia tego błędu, 
+a w związku z tym nie można
+**przyjąć hipotezy zerowej** (bo nie znamy ryzyka popełnienia błędu).
+W konsekwencji hipotezę zerową albo się odrzuca, albo **nie ma podstaw do jej odrzucenia**.
+
+Ostatni krok procedury testowej -- wnioskowanie -- sprowadza się do porówania $p$ z $\alpha$.
+Jeżeli $p \leq \alpha$, to
+odrzucamy hipotezę zerową (różnica jest **istotna statystycznie**). Jeżeli
+$p > \alpha$, to nie ma podstaw do jej odrzucenia, co oznacza że nie udało nam się
+ustalić że $\mu_{k}$ oraz $\mu_{m}$ się różnią.
+
+Kontynuując przykład przyjmijmy, 
+że prawdopodobieństwo wystąpienia różnicy 1,9 lat (i większej na plus lub minus) 
+obliczone  na podstawie odpowiedniej statystyki testu wynosi $p=0{,}2$,
+co znaczy, że coś takiego
+zdarza się względnie często – dwa razy na 10 pobranych prób.
+
+Załóżmy z kolei, że ta różnica wyniosła 3,2 lata. Prawdopodobieństwo 
+wystąpienia takiej różnicy (i większej na plus lub minus) wynosi $p=0{,}019$, co znaczy, 
+że coś takiego
+zdarza się względnie rzadko – 19 razy na tysiąc prób.
+
+Przyjmując $\alpha=0{,}05$, powiemy że w pierwszym przypadku 
+że nie ma podstaw do odrzucenia hipotezy $H_0$. 
+Różnica 1,9 lat wynika z przypadku. W drugim wypadku
+powiemy, że hipoteza jest fałszywa, bo zdarzyło się coś, co nie powinno się zdarzyć.
+
+
+::: {.example}
+Przykład: Porównanie średniego poziom glukozy w dwu grupach
+
+```{r, echo=FALSE}
+cukrzyca <- c (148, 183, 137,  78, 197, 125, 168, 189, 166, 100, 118, 107, 115)
+bez.cukrzycy <- c (85, 89, 116, 115, 110, 139, 103)
+t.test.result <- t.test(cukrzyca, bez.cukrzycy, alternative='greater',
+                        var.equal = FALSE)  # var.equal = FALSE -> Welch
+cukrzyca.m <- mean(cukrzyca)
+bez.cukrzycy.m <- mean(bez.cukrzycy)
+cukrzyca.sd <- sd(cukrzyca)
+bez.cukrzycy.sd <- sd(bez.cukrzycy)
+t.test.pval <- t.test.result$p.value
+## tmp$p.value p-value
+##
+```
+
+Zmierzono średni poziom glukozy u 20 pacjentek. Wśród 13 z nich stwierdzono cukrzycę, a u 7 nie stwierdzono tej choroby. 
+Szczegółowe wartości poziomu glukozy w obu grupach przedstawiono poniżej:
+
+pacjentki z cukrzycą: 148, 183, 137,  78, 197, 125, 168, 189, 166, 100, 118, 107, 115
+
+pacjentki bez cukrzycy: 85,  89, 116, 115, 110, 139, 103
+
+Średni poziom glukozy w grupie chorych na cukrzycę wyniósł `r round(cukrzyca.m,3)`
+(odchylenie standardowe `r round(cukrzyca.sd, 3)`), zaś w grupie nie chorującej na cukrzycę
+wyniósł `r round(bez.cukrzycy.m, 3)` 
+(odchylenie standardowe `r round(bez.cukrzycy.sd, 3)`). Różnica 
+średnich w próbach wynosi zatem `r round(cukrzyca.m - bez.cukrzycy.m, 3)`.
+
+1. Stawiamy hipotezę, że średni poziom glukozy w obu grupach jest jednakowy, wobec
+   hipotezy alternatywnej że poziom glukozy w grupie chorych na cukrzycę jest wyższy.
+   Zwracamy uwagę że nasz test jest **jednostronny**.
+
+2. Konsultując się z teorią wnioskowania ustalamy, że dla małej próby, należy
+   zastosować test pn. $t$-Welcha (więcej na ten temat w następnym rozdziale)
+
+3. Obliczamy, za pomocą stosownego programu
+   prawdopodobieństwo wystąpienia
+   tak dużej różnicy, które wynosi $p=`r t.test.pval`$. 
+   
+4. Przyjmujemy typowy poziom istotności $\alpha=0{,}05$.
+   Zwykle nie wymaga to żadnych dodatkowych działań, ponieważ 
+   $\alpha=0{,}05$
+   jest domyślnym poziomem w większości programów statystycznych.
+
+5. Na poziomie istotności równym $\alpha = 0{,}05$ hipotezę zerową należy odrzucić.
+   Średni poziom glukozy chorych na cukrzycę jest istotnie wyższy.
+
+:::
+
+## Hipotezy nieparametryczne
+
+Można testować hipotezy na temat wartości parametrów, ale można też testować
+przypuszczenia o charakterze mniej konkretnym. Na przykład, że dwie zmienne
+są niezależne (rodzaj zastosowanej terapii
+i wynik terapii w przykładzie „oszacowanie skuteczności terapii”) albo
+że dwa rozkłady są podobne do siebie (rozkłady, nie średnie).
+Takie hipotezy/testy określa się jako **nieparametryczne**.
+Przykładami są testy niezależności chi-kwadrat albo normalności
+Shapiro-Wilka (opisane w następnym rozdziale).
+
+Oczywiste, ale powtórzmy: przypuszczenia o charakterze nieparametrycznym 
+możemy tylko testować (sprawdzać hipotezy);
+nie obliczamy wtedy ani ocen, ani nie wyznaczamy przedziałów ufności.
+
+
+## Centralnie Twierdzenie Graniczne w praktyce
+
+Aby przekonać czytelników, że przedstawione powyżej teorie nie są jedynie 
+matematyczną abstrakcją, lecz mają odzwierciedlenie w otaczającym nas świecie, 
+w tym punkcie przedstawimy wyniki dwóch eksperymentów opartych 
+na rzeczywistych (a nie wygenerowanych komputerowo) danych. 
+Oczywiście nie będziemy empirycznie weryfikować całej teorii – ograniczymy się 
+jedynie do Centralnego Twierdzenia Granicznego, 
+ze względu na jego, można powiedzieć, centralne znaczenie.
+
+### Eksperyment 1: wiek kandydatów na radnych
 
 ```{r}
 r <- read.csv("kandydaci_ws_2018_3.csv", sep = ';', dec = ",",  header=T, na.string="NA")
 
 w <- as.vector(na.omit(r$wiek))
 wN <- length(w)
-```
-
-W wyborach samorządowych w Polsce w roku 2018 o mandat radnego
-sejmików wojewódzkich ubiegało się `r wN` kandydatów. 
-Znamy szczegółowe dane odnośnie do wieku każdego kandydata,
-bo to zostało publicznie podane przez Państwową Komisję Wyborczą.
-Obliczamy (prawdziwą) średnią, odchylenie standardowe 
-i współczynnik zmienności wieku kandydatów:
-
-```{r}
-summary(w)
+##summary(w)
 true.mean.w <- mean(w)
 ##sd(w)
 max.err <- 0.1 * true.mean.w 
@@ -200,10 +1028,14 @@ max.err.sd <- sd(w)
 ##max.err.sd / true.mean.w * 100
 ```
 
-Średnio kandydat miał zatem `r round(true.mean.w, 2)` lat,
+W wyborach samorządowych w Polsce w roku 2018 o mandat radnego
+sejmików wojewódzkich ubiegało się `r wN` kandydatów. 
+Znamy szczegółowe dane odnośnie do wieku każdego kandydata,
+bo to zostało publicznie podane przez Państwową Komisję Wyborczą.
+Średnio kandydat miał `r round(true.mean.w, 2)` lat,
 a odchylenie standardowe wieku wyniosło `r round(max.err.sd, 2)` lat.
+Rozkład jest z jakichś powodów dwumodalny (por. rysunek \@ref(fig:wiekKnR)).
 
-Rozkład znowu jest z jakichś powodów dwumodalny (por. rysunek \@ref(fig:wiekKnR)).
 
 ```{r wiekKnR, fig.cap='Rozkład wieku kandydatów na radnych'}
 q1 <- ggplot(r, aes(x=wiek)) +
@@ -213,89 +1045,65 @@ q1 <- ggplot(r, aes(x=wiek)) +
 q1
 ```
 
-
-**Szacujemy średnią na podstawie dwóch kandydatów pobranych losowo**.
-
-Powtarzamy eksperyment `r sample.size` razy.
+Traktujemy kandydatów na radnych jako populację generalną, 
+dla której znamy prawdziwe wartości średniej 
+i odchylenia standardowego (odpowiednio $\mu$ oraz $\sigma$).
+Szacujemy wartość średnią w „populacji” na podstawie $n$-elementowej próby.
+Losowanie próby powtarzamy `r sample.size` razy. 
+Dla obliczonych średnich z próby obliczmy średnią i odchylenie standardowe.
+Obliczamy ponadto wartość $\sigma/\sqrt{n}$.
+Powtarzamy procedurę kilka razy dla różnych wartości $n$. Wynik
+eksperymentu zestawiono w tabeli.
 
 
 ```{r}
 k02 <- mks(2, wN)
-
-summary(k02)
 sd02 <- sd(k02)
 mean.s02 <- mean(k02)
-```
-
-Średnia średnich z próby ma wartość `r round(mean.s02, 2)` lat.
-Odchylenie standardowe wyniosło `r  round(sd02, 2)`.
-Wartość $s/\sqrt{2}$ jest równa `r round(max.err.sd/sqrt(2), 2) `.
-
-Wartość najniższej średniej wyniosła `r min(k02)` lat, zaś najwyższej `r max (k02)` lat.
-Gdybyśmy mieli pecha i wylosowali te skrajnie nieprawdziwe wartości, to mylimy się 
-o `r round(mean.s02 - min(k02), 2)` lat
-na minus lub `r  round(max(k02) - mean.s02, 2)` lat na plus.
-
-**Szacujemy średnią na podstawie 10 kandydatów pobranych losowo**.
-
-Powtarzamy eksperyment `r sample.size` razy.
-
-```{r}
+##
 k10 <- mks(10, wN)
-summary(k10)
 sd10 <- sd(k10)
 mean.s10 <- mean(k10)
-```
-
-Średnia średnich z próby ma wartość `r round(mean.s10, 2)` lat.
-Odchylenie standardowe wyniosło `r  round(sd10, 2)`.
-Wartość $s/\sqrt{10}$ jest równa `r round(max.err.sd/sqrt(10), 2) `.
-
-**Szacujemy średnią na podstawie 40 kandydatów pobranych losowo**
-
-Uwaga: 40 kandydatów to ok. 0,6% całości.
-Powtarzamy eksperyment `r sample.size` razy.
-
-```{r}
-##40/wN * 100
-
+##
 k40 <- mks(40, wN)
-
-summary(k40)
+##summary(k40)
 sd40 <- sd(k40)
-## 46 / 2.37
-##diffMx(k40, true.mean.w)
 mean.s40 <- mean(k40)
-```
-
-Średnia średnich z próby ma wartość `r round(mean.s40, 2)` lat.
-Odchylenie standardowe wyniosło `r round(sd40, 2)`.
-Wartość $s/\sqrt{40}$ jest równa `r round(max.err.sd/sqrt(40), 2)`.
-
-**Szacujemy średnią na podstawie 70 kandydatów pobranych losowo**.
-
-Uwaga: 70 kandydatów to około ok 1% całości (`r sample.size` powtórzeń).
-
-```{r}
-##70/wN * 100
-
+##
 k70 <- mks(70, wN)
-summary(k70)
+##summary(k70)
 sd70 <- sd(k70)
 ##diffMx(k70, true.mean.w)
 mean.s70 <- mean(k70)
+res1 <- data.frame(
+  proba = c(2, 10, 40, 70),
+  mean = c(mean.s02, mean.s10, mean.s40, mean.s70),
+  sd = c(sd02, sd10, sd40, sd70),
+  sdt = c(max.err.sd/sqrt(2), max.err.sd/sqrt(10), max.err.sd/sqrt(40), max.err.sd/sqrt(70))
+)
+kable(res1, digits = 3,
+      col.names = c('$n$', 'średnia', 
+                          '$s/\\sqrt{n}$', '$\\sigma/\\sqrt{n}$'), booktabs = TRUE)
 ```
 
-Średnia średnich z próby ma wartość `r round(mean.s70, 2)` lat.
-Odchylenie standardowe wyniosło `r  round(sd70, 2)`
-Wartość $s/\sqrt{70}$ jest równa `r round(max.err.sd/sqrt(70), 2)`.
+Jeżeli Centralne Twierdzenie Graniczne działa w praktyce, średnie ze średnich
+powinny w przybliżeniu odpowiadać wartości 
+$\mu$ populacji, niezależnie od liczebności próby. 
+Równocześnie odchylenie standardowe rozkładu średnich powinno maleć, 
+a jego wartość w przybliżeniu powinna być równa wartości 
+$\sigma/\sqrt{n}$.
+Zamiast 
+$\sigma$
+możemy też stosować odchylenie standardowe z próby $s$.
+Analizując poszczególne kolumny tabeli można stwierdzić, że wszystkie te
+postulaty są spełnione.
 
-Wartość najniższej średniej wyniosła `r round(min(k70), 2)` lat, zaś najwyższej `r round(max(k70), 2)` lat.
-Gdybyśmy mieli pecha i wylosowali te skrajnie nieprawdziwe wartości, to mylimy się 
-już tylko o `r round(mean.s70 - min(k70), 2)` lat
-na minus lub `r  round(max(k70) - mean.s70, 2)` lat na plus.
-
-Podsumujmy eksperyment wykresem rozkładu wartości średnich (rysunek \@ref(fig:wiekSredni)).
+Centralne Twierdzenie Graniczne utrzymuje także, że
+w miarę zwiększania liczebności próby rozkład średnich 
+z prób powinien być coraz bardziej zbliżony do rozkładu 
+$N(\mu,\sigma/n)$.
+Wykres rozkładu wartości średnich przedstawiony na rysunku \@ref(fig:wiekSredni)
+sugeruje, że tak jest w istocie.
 
 ```{r wiekSredni, fig.cap="Rozkład średniej wieku kandydatów w zależności od wielkości próby"}
 all.samples <- data.frame(k02, k10, k40, k70)
@@ -307,134 +1115,17 @@ p1 <- all.samples %>%
 ggplot(aes(x=wiek)) +
   facet_wrap(~ k) +
   geom_vline(xintercept = true.mean.w, colour="forestgreen", size=.4) +
-  geom_vline(xintercept = true.mean.w - max.err.sd, colour="red", size=.4) +
-  geom_vline(xintercept = true.mean.w + max.err.sd, colour="red", size=.4) +
-  geom_vline(xintercept = true.mean.w - error10, colour="red", size=.4) +
-  geom_vline(xintercept = true.mean.w + error10, colour="red", size=.4) +
+  #geom_vline(xintercept = true.mean.w - max.err.sd, colour="red", size=.4) +
+  #geom_vline(xintercept = true.mean.w + max.err.sd, colour="red", size=.4) +
+  #geom_vline(xintercept = true.mean.w - error10, colour="red", size=.4) +
+  #geom_vline(xintercept = true.mean.w + error10, colour="red", size=.4) +
   geom_histogram(binwidth=1, alpha=.5, fill="steelblue")
   ##ggtitle("rozkład średniej wieku kandydatów w zależności od wielkości próby")
 p1
 ```
 
-Obserwujemy to samo zjawisko, co w przypadku wagi rugbystów: im większa próba, tym
-dokładniejsza wartość średniej wieku. Bez względu na wielkość próby przeciętnie
-otrzymujemy prawdziwą wartość średniej.
 
-Wnioski: 
-
-* Precyzja wnioskowania zwiększa się wraz z liczebnością próby.
-
-* Precyzja wnioskowania zwiększa się tym szybciej
-  im rozproszenie w populacji generalnej jest mniejsze.
-
-* Żeby z dużą dokładnością
-  wnioskować o średniej dla dużej populacji, wcale nie trzeba pobierać 
-  dużej próby (w ostatnim przykładzie było to 1% całości).
-
-## Rozkład normalny
-
-**Rozkład empiryczny** zmiennej to
-przyporządkowanie kolejnym wartościom zmiennej odpowiadających im liczebności. 
-
-Załóżmy, że istnieje zapotrzebowanie społeczne na  wiedzę na temat wieku kandydatów
-na radnych. Możemy to, jak widać, łatwo liczyć, ale jednocześnie jest to kłopotliwe. 
-Należy do tego mieć zbiór ponad 7 tys. liczb. 
-**Rozkład teoretyczny** to matematyczne uogólnienie **rozkładu empirycznego**.
-Jest to model matematyczny operujący pojęciem (ściśle sformalizowanym) **prawdopodobieństwa**
-(zamiast liczebności). **Rozkład teoretyczny** jest: 
-
-* zbliżony do empirycznego, jeżeli chodzi o wyniki (jest przybliżeniem empirycznego);
-
-* jest zdefiniowany za pomocą kilku liczb; nie ma potrzeby korzystania z liczebności.
-
-Okazuje się, że istnieje jeden **rozkład  teoretyczny**, który z dobrą dokładnością
-opisuje rozkłady empiryczne będące wynikiem powyższej zabawy. 
-Ten rozkład (zwany **normalnym**)
-zależy tylko od dwóch parametrów: średniej i odchylenia standardowego, gdzie średnia będzie
-równa (prawdziwej) średniej w populacji, a odchylenie standardowe 
-równe odchyleniu standardowemu w populacji podzielonemu przez pierwiastek z wielkości próby.
-
-Przybliżenie za pomocą rozkładu normalnego średniego rozkładu wieku kandydatów na radnych
-dla próby 40- oraz 70-elementowej pokazuje rysunek \@ref(fig:normalApprox).
-
-```{r normalApprox, fig.cap="Rozkład normalny", out.width="99%"}
-this.sample.size <- 40
-k1000m <- true.mean.w
-k1000sd <- max.err.sd / sqrt(this.sample.size)
-this.binwd <- .25
-p1b40 <- data.frame(k40) %>%
-  ggplot(aes(x=k40)) +
-  geom_histogram(binwidth= this.binwd, alpha=.5, fill="steelblue") +
-  stat_function(fun = function(x) 
-  {dnorm(x, mean = k1000m, sd = k1000sd) * sample.size * this.binwd},
-  color="red")
-##p1b40
-
-this.sample.size <- 70
-k1000m <- true.mean.w
-k1000sd <- max.err.sd / sqrt(this.sample.size)
-this.binwd <- .25
-p1b70 <- data.frame(k70) %>%
-  ggplot(aes(x=k70)) +
-  geom_histogram(binwidth= this.binwd, alpha=.5, fill="steelblue") +
-  stat_function(fun = function(x) 
-  {dnorm(x, mean = k1000m, sd = k1000sd) * sample.size * this.binwd},
-  color="red")
-##p1b70
-ggarrange(p1b40, p1b70, ncol = 2, nrow = 1)
-```
-
-Prawda, że wynik jest całkiem dobry? Teoretyczność czerwonej (w kolorowej wersji podręcznika) krzywej
-polega na tym, że ona zawsze będzie identyczna, podczas gdy histogram będzie różny.
-Gdybyśmy powtórzyli nasz 
-eksperyment (generowania `r sample.size` losowych prób przypominam),
-to zapewne trochę by się różnił,  bo byśmy wylosowali inne wartości do prób. 
-Ta **teoretyczna abstrakcja** określana jest 
-**prawdopodobieństwem**. Rzucając monetą `r sample.size` razy, spodziewamy
-się po `r sample.size/2` orłów i reszek, 
-co w modelu matematycznym będzie opisane jako:
-prawdopodobieństwo wyrzucenia orła wynosi 0,5. 
-Rzucanie monetą to bardzo prosty eksperyment; nasz z liczeniem średniej
-wieku jest bardziej skomplikowany, więc miło jest się
-dowiedzieć,  że używając czerwonej krzywej, można łatwo obliczyć, jak bardzo
-prawdopodobne jest np. popełnienie błędu większego niż 10% średniej albo
-większego niż 0,1 lat. Albo jak duża powinna być próba żeby ten
-błąd był nie większy niż 0,1 lat.
-
-Interpretacja wartości rozkładu empirycznego zwykle jest w kategoriach ryzyka, szansy czy
-prawdopodobieństwa. Przykładowo interesuje nas prawdopodobieństwo, że kandydat ma
-mniej niż 30 lat. 
-Takich kandydatów jest `r nrow( r %>% filter (wiek < 30))`
-a wszystkich kandydatów dla przypomnienia
-jest `r nrow(r)`. Iloraz tych wartości będzie interpretowany 
-jako ryzyko/szansa/prawdopodobieństwo
-(wynosi ono `r round(nrow( r %>% filter (wiek < 30)) / nrow(r), 2)`%).
-
-Podobnie można obliczyć prawdopodobieństwo, że wiek kandydata będzie się
-zawierał w przedziale 50–60 lat.
-Ponieważ kandydatów w wieku 50–60 lat jest `r nrow( r %>% filter (wiek >= 50 & wiek <= 60))`,
-to szukane prawdopodobieństwo 
-jest równe: `r round(nrow( r %>% filter (wiek >= 50 & wiek <= 60)) / nrow(r), 2)`%.
-
-Jeżeli zamiast rozkładu empirycznego będziemy używać rozkładu normalnego, który jak widzimy
-jest jego dobrym przybliżeniem, to nie musimy liczyć empirycznych liczebności. Wystarczy, że
-znamy średnią i odchylenie standardowe, a potrafimy obliczyć każde prawdopodobieństwo dla
-każdego przedziału wartości zmiennej.
-
-W szczególności dla rozkładu normalnego prawdopodobieństwo przyjęcia wartości z przedziału
-$m \pm s$ (średnia plus/minus odchylenie standardowe) wynosi około 0,68
-prawdopodobieństwo przyjęcia wartości z przedziału $m \pm 2 \times s$
-wynosi około 0,95 a przyjęcia wartości z przedziału $m \pm 3 \times s$ około 0,997.
-Czyli w przedziale $[-3s < m, m +3s]$ znajdują się praktycznie wszystkie wartości
-rozkładu. Albo innymi słowy: przyjęcie wartości spoza przedziału średnia plus/minus trzykrotność
-odchylenia standardowego jest bardzo mało prawdopodobna.
-
-Za pomocą rozkładu normalnego można opisać rozkład wagi rugbystów, wieku posłów, wagę noworodków i miliony innych rozkładów.
-Uogólnieniem teoretycznym pojęcia **zmiennej statystycznej**, które do tej pory
-używaliśmy, jest **zmienna losowa**, tj. zmienna, która przyjmuje wartości liczbowe
-z określonym prawdopodobieństwem, np. określonym przez rozkład normalny.
-
-## Odsetek kobiet wśród kandydatów na radnych
+## Eksperyment 2: odsetek kobiet wśród kandydatów na radnych
 
 ```{r}
 r <- read.csv("kandydaci_ws_2018_4.csv", sep = ';', dec = ",",  header=T, na.string="NA") %>%
@@ -464,18 +1155,18 @@ jaki był odsetek kobiet w tej grupie. Taki parametr nazywa się proporcją
 albo ryzykiem, a potocznie i niefachowo procentem. 
 Matematycznym modelem jest **zmienna dwuwartościowa**, która
 z określonym prawdopodobieństwem przyjmuje wartość `kobieta`. 
+
 Obliczmy
 empiryczną wartość tego prawdopodobieństwa jako liczbę kobiet do liczby
 wszystkich kandydatów. Wartość tego parametru wynosi `r round(p.k, 4)` (albo 
 `r round(p.k *100, 2)`%). 
-Potraktujmy to jako prawdziwą wartość prawdopodobieństwa (p), że
-kandydat jest kobietą i empirycznie sprawdźmy, czy możemy szacować
-o prawdziwej wartości tego parametru,
-używając (jako estymatora żeby się przyzwyczajać do nowych terminów) proporcji z próby.
-Tradycyjnie powtarzamy eksperyment 1000 razy 
-dla trzech różnych wielkości próby. 
-Rozkład otrzymanych wartości przedstawia rysunek \@ref(fig:rozkladP).
+Potraktujmy to jako prawdziwą wartość prawdopodobieństwa ($p$), że
+kandydat jest kobietą.
 
+Szacujemy wartość $p$ na podstawie $n$-elementowej próby.
+Losowanie próby powtarzamy `r sample.size` razy. 
+Powtarzamy procedurę kilka razy dla różnych wartości $n$. 
+Rozkład otrzymanych wartości przedstawia rysunek \@ref(fig:rozkladP).
 
 
 ```{r rozkladP, fig.cap='Rozkład wielkości p dla różnej wielkości próby'}
@@ -492,157 +1183,18 @@ p1
 
 ```
 
-Wnioski: 
+Pionowa kreska oznacza średnią wartość $p$ z próby. Jak widać
+jest ona w każdym przypadku równa w przybliżeniu wartości prawdziwej $p$.
+Rozproszenie rozkładu maleje wraz ze wzrostem liczebności próby.
+Dla próby 20 elementowej rozkład nie przypomina rozkładu normalnego.
+Dla próby 120-elementowej, a zwłaszcza 
+dla próby 420-elementowej rozkład jest podobny do normalnego.
 
-* Dla próby 20 elementowej rozkład nie przypomina rozkładu normalnego.
-
-* Dla próby 120- i 420-elementowej rozkład jest podobny do normalnego.
-
-* Zmienność estymatora maleje wraz ze wzrostem liczebności próby; 
-  każe nam to przypuszczać (i tak jest w istocie), że jest on zgodny.
-
-* W każdym przypadku średnia z 1000 eksperymentów jest zbliżona do wartości prawdziwej;
-  każe nam to przypuszczać (i tak jest w istocie) że estymator jest nieobciążony.
- 
 Rozkład normalny jest tak magiczny, że nawet jeżeli zmienna, której parametr
-szacujemy, nie ma rozkładu zbliżonego
-do normalnego (jak w przypadku zmiennej, która przyjmuje tylko dwie wartości),
-to i tak estymator tego parametru będzie normalny. Co najwyżej będziemy
+szacujemy, ma rozkład „skrajnie nienormalny”
+(jak w przypadku zmiennej, która przyjmuje tylko dwie wartości),
+to i tak rozkład estymatora tego parametru będzie normalny. Co najwyżej będziemy
 potrzebowali większej próby, żeby „znormalniał” (jak w opisywanym przykładzie).
- 
-
-## Wnioskowanie statystyczne 
-
-Celem analizy danych z próby jest **uogólnienie** uzyskanych wyników na całą populację. To uogólnienie
-nazywa się wnioskowaniem (*interferance*). Przypominamy, że **wnioskujemy**
-o wartości parametru w populacji, posługując się **estymatorem**. W przypadku
-wnioskowania o średniej estymatorem jest średnia z próby.
-Dobrze by było wiedzieć, jak bardzo wiarygodna jest ta wartość (zwana oceną parametru) uzyskana
-na podstawie konkretnego estymatora, inaczej mówiąc: jak bardzo mogliśmy się pomylić.
-
-Do oceny tej wiarygodności można użyć wariancji średniej z próby, która nazywa się
-**wariancją błędu** (*error variance*).
-Jeżeli wariancja błędu jest duża, to średnia obliczona na podstawie próby
-może znacznie się różnić od prawdziwej średniej.
-Jeżeli wariancja błędu jest mała, to wartości bardzo różniące
-się od prawdziwej średniej mają małe szanse na zaistnienie. W przypadku rozkładu
-normalnego wiemy, że wariancja błędu jest równa $s^2/n$
-(gdzie $s^2$ jest wariancją w populacji, a $n$ wielkością próby).
-
-W ramach wnioskowania stosowane są trzy metody (podejścia): 
-
-* estymacja punktowa,  
-
-* estymacja przedziałowa,
-
-* testowanie hipotez.
-
-### Estymacja punktowa
-
-Szacujemy średnią (albo inny parametr) i tę wartość uznajemy za wartość prawdziwą;
-dokładność szacunku jest nieokreślona. Inaczej mówiąc, wartość **estymatora**
-dla konkretnej próby przyjmujemy za ocenę parametru.
-
-Estymatorem punktowym średniej jest średnia z próby, a estymatorem
-punktowym proporcji/ryzyka jest proporcja/ryzyko z próby.
-
-### Estymacja przedziałowa
-
-Nie można ustalić prawdopodobieństwa popełnienia 
-błędu dla dokładnej wartości parametru (co wynika z właściwości matematycznych
-modelu), ale można dla dowolnego przedziału od–do. 
-
-Estymacja przedziałowa to oszacowanie przedziału wartości od–do,
-który z zadanym z góry prawdopodobieństwem zawiera prawdziwą wartość parametru.
-
-Z góry ustalone prawdopodobieństwo nazywa się **poziomem ufności**.
-Określenie „95% przedział ufności” oznacza, że 95 razy na 100 będzie on zawierał prawdziwą
-wartość parametru (a pięć razy na 100 nie będzie zawierał). Mówimy „95% przedział ufności”
-albo „na poziomie ufności równym 95%” przedział zawiera prawdziwą wartość parametru.
-
-
-### Testowanie hipotez
-
-Większość analiz statystycznych polega na porównaniu. W wyniku
-tego porównania otrzymujemy liczbę. Załóżmy, że mamy dwie próby dotyczące wieku
-kandydatów na radnych do sejmików wojewódzkich z roku 2018 (średnia 46,1) 
-oraz z roku 2014 (47,2). Różnica wynosi 1,1 lat i może być spowodowana błędem przypadkowym
-(tj. gdybyśmy wylosowali jeszcze raz dwie próby, to wynik byłby zupełnie odmienny, np. 46,9 vs 46,5)
-i/lub wynikać z tego, że faktycznie w roku 2014 kandydaci byli starsi. 
-
-Formalnie stawiamy **hipotezę**, że różnica średnich wynosi zero.
-Jest to tzw. **hipoteza zerowa**. Niezbędne jest także postawienie **hipotezy alternatywnej**,
-którą może być proste zaprzeczenie zerowej.
-Zapisuje się to następująco ($m_{14}$/$m_{18}$ oznacza odpowiednio średnie w latach 2014/2018):
-
-$H_0$: różnica średnich wieku wynosi zero ($m_{14} = m_{18}$)
-
-$H_1$: różnica średnich wieku jest różna od zera ($m_{14} \not= m_{18}$)
-
-Hipotezy sprawdzamy wykorzystując **statystykę testu** czyli zmienną losową,
-której rozkład prawdopodobieństwa zależy (jest funkcją powiedziałby matematyk)
-od wartości testowanych parametrów (w tym przypadku $m_{14}$ oraz $m_{18}$).
-
-Nie jest chyba wielkim zaskoczeniem, że **statystyką testu** w teście różnicy średnich jest
-różnica średnich w próbie (poprawnie mówiąc: różnica uwzględniająca liczebność próby
-oraz zmienność obu populacji). Całkiem **zdroworozsądkowo** możemy przyjąć, że duże wartości
-**statystyki testu** świadczą na rzecz
-hipotezy alternatywnej, natomiast małe na rzecz hipotezy zerowej. 
-
-Duża różnica pomiędzy **hipotezą** a wynikiem z próby może wynikać z tego, że:
-
-1. Pechowo trafiła nam się nietypowa próba, która zdarza się rzadko.
-
-2. Hipoteza jest fałszywa, średnie mają inną wartość niż zakładamy w hipotezie zerowej.
-
-Statystyk zawsze wybierze drugą wersję. Pozostaje tylko ustalić, co to jest rzadko (dla statystyka)?
-
-Rzadko, to z prawdopodobieństwem mniejszym niż z góry ustalone małe prawdopodobieństwo
-zwane **poziomem istotności**.  Określa ono, jak często
-możemy się pomylić, **odrzucając hipotezę zerową, która jest prawdziwa**.
-
-Teraz wystarczy obliczyć prawdopodobieństwo wystąpienia różnicy, którą otrzymaliśmy, lub jeszcze większej
-i porównać je z poziomem istotności. Jeżeli to prawdopodobieństwo jest równe lub niższe od poziomu istotności,
-odrzucamy hipotezę zerową (różnica jest istotna statystycznie).
-
-Przyjmijmy przykładowo, że prawdopodobieństwo wystąpienia różnicy 1,1 lat (i większej) oszacowane
-na podstawie odpowiedniego modelu matematycznego wynosi 0,3,
-co znaczy, że coś takiego
-zdarza się względnie często – trzy razy na 10 pobranych prób.
-
-Załóżmy z kolei, że ta różnica wyniosła 3,2 lata. Prawdopodobieństwo 
-wystąpienia takiej różnicy (i większej) wynosi 0,009, co znaczy, że coś takiego
-zdarza się względnie rzadko – 9 razy na tysiąc prób.
-
-Przyjmując, że możemy się mylić 5 razy na 100 w pierwszym przypadku, statystyk powie,
-że nie ma podstaw do odrzucenia hipotezy $H_0$. 
-Różnica 1,1 lat wynika z przypadku. W drugim wypadku
-statystyk powie, że hipoteza jest fałszywa, bo zdarzyło się coś, co nie powinno się zdarzyć.
-
-Ale jest jeszcze drugi przypadek popełnienia błędu: 
-**przyjmujemy hipotezę zerową, która jest fałszywa**. W testach
-statystycznych nie określa się prawdopodobieństwa popełnienia tego błędu, a w związku z tym nie można
-**przyjąć hipotezy zerowej** (bo nie znamy ryzyka popełnienia błędu).
-
-W konsekwencji hipotezę zerową albo się odrzuca, albo **nie ma podstaw do odrzucenia**.
-Wniosek cokolwiek niekonkluzywny, ale tak jest. 
-
-Dlatego też często „opłaca się” tak postawić hipotezę zerową, aby ją następnie odrzucić,
-bo taki rezultat jest bardziej konkretny.
-
-### Testy nieparametryczne
-
-Można testować hipotezy na temat wartości parametrów, ale można też testować
-przypuszczenia o charakterze mniej konkretnym. Na przykład, że dwie zmienne
-są niezależne (co to znaczy, wyjaśniono w następnym rozdziale) albo
-że dwa rozkłady są podobne do siebie (rozkłady, nie średnie).
-Takie hipotezy/testy określa się jako **nieparametryczne**.
-Przykładami są testy niezależności chi-kwadrat albo normalności
-Shapiro-Wilka (opisane w następnym rozdziale).
-
-Oczywiste, ale powtórzmy: przypuszczenia o charakterze nieparametrycznym 
-możemy tylko testować (sprawdzać hipotezy);
-nie obliczamy wtedy ani ocen, ani nie wyznaczamy przedziałów ufności.
 
 ## Statystyk Carl Pearson
 
@@ -681,7 +1233,8 @@ absolutnie pewnej i 100% prawdziwej (por. uwagę w punkcie \@ref(przedmiotS)).
 
 4. Ocena (parametru): konkretna wartość estymatora dla pewnej próby.
 
-5. Poziom istotności (testu; oznaczany jako $\alpha$; zwykle 0,05): prawdopodobieństwo popełnienia błędu.
+5. Poziom istotności (testu; oznaczany jako $\alpha$; zwykle 0,05): 
+   prawdopodobieństwo popełnienia błędu.
 
 6. Poziom ufności: prawdopodobieństwo, że przedział ufności zawiera prawdziwą wartość parametru;
    oznaczany jako $1- \alpha$; zwykle 0,95.
@@ -691,8 +1244,5 @@ absolutnie pewnej i 100% prawdziwej (por. uwagę w punkcie \@ref(przedmiotS)).
 8. Test statystyczny: metoda weryfikacji hipotezy statystycznej.
 
 9. Wnioskowanie statystyczne: wnioskowanie o całości na podstawie próby.
-
-
-
 
 

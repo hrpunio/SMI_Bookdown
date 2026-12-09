@@ -166,7 +166,7 @@ min2018 <- s2018[["Min."]]
 max2018 <- s2018[["Max."]]
 N2018 <-nrow(d2018)
 ##
-dominanta2018 <- Mode(d2018$frate)
+dominanta2018 <- DescTools::Mode(d2018$frate)
 dominanta2018Attr <- attributes(dominanta2018)
 dominanta2018N <- dominanta2018Attr$freq
 

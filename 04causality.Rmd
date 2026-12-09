@@ -27,7 +27,7 @@ w szczególności od sposobu pomiaru danych (nominalne, porządkowe, liczbowe),
 co pokazano na rysunku \@ref(fig:metodyAZ).
 
 ```{r metodyAZ, out.width="99%", fig.cap = "Metody statystycznej weryfikacji zależności pomiędzy zmiennymi"}
-knitr::include_graphics("./DiagramMetod.pdf")
+knitr::include_graphics("./DiagramMetod.png")
 ```
 
 Optymistyczną informacją jest, że metod (oznaczonych krojem pogrubionym na diagramie), 
@@ -325,7 +325,9 @@ sprawdzić,
 że jest to `r round(narciarze.table[3,1] * narciarze.table[1,3] / narciarze.table[3,3], 3)`):
 
 ```{r, message=FALSE, echo=FALSE}
-chi_skiers <- chisq.test(narciarze)
+chi_skiers <- chisq.test(narciarze, correct = FALSE)
+phi_skiers <- sqrt(chi_skiers$statistic / sum(narciarze))
+
 narciarze.expected <- chi_skiers$expected
 narciarze.ex.table <- as.data.frame.matrix(addmargins(narciarze.expected))
 
@@ -421,6 +423,8 @@ procentom odpowiadają następujące liczebności:
 
 ```{r, message=FALSE, echo=FALSE}
 chi_smokers <- chisq.test(smoke)
+V_coeff <- sqrt(chi_smokers$statistic /(sum(smoke) * min(nrow(smoke)-1,ncol(smoke)-1)) )
+      
 smokers.expected <- chi_smokers$expected
 smokers.ex.table <- as.data.frame.matrix(addmargins(smokers.expected))
 rownames(smokers.ex.table) <- c('current', 'former', 'never', 'razem')
@@ -437,6 +441,56 @@ Jest to prawdopodobieństwo tak małe, że statystyk odrzuca założenie o niez
 statusu i palenia (myląc się w przybliżeniu `r round(chipv, 4)` ≈ raz na tysiąc).
 
 :::
+
+### Współczynnik korelacji dla cech nominalnych $\phi$ oraz $V$
+
+Współczynnik $\phi$
+
+Współczynnik $\phi$ (grecka litera fi) jest miarą 
+określącą siłę zależności dwóch zmiennych binarnych
+czyli sosujemy go dla tabel postaci $2\times2$.
+Współczynnik ten jest liczony następująco:
+
+\begin{align}
+\phi=\sqrt{\frac{\chi^2}{N}},
+\end{align}
+
+gdzie: $\chi^2$ -- wartość statystyki chi-kwadrat, a
+$N$ -- liczba obserwacji.
+
+Wartość współczynnika $\phi$ mieści się w przedziale $<0; 1>$.
+Im wartość ta jest bliższa 0, tym siła związku pomiędzy badanymi cechami jest mniejsza,
+a im bliższa wartości 1 tym większa.
+
+Istotność statystyczną współczynnika $\phi$ sprawdzamy pośrednio,
+za pomocą testu chi-kwadrat Pearsona.
+
+Przykładowo dla 279 narciarzy Paulinga wartość $\phi$ wyniosła `r phi_skiers`,
+co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.
+
+Współczynnik $V$-Cramera
+
+Współczynnik $V$-Cramera jest rozszerzeniem współczynnika $\phi$ na
+tabele $r\times c$ (wiersze $\times$ kolumny).
+
+\begin{align}
+V=\sqrt{\frac{\chi^2}{n(m -1)}},
+\end{align}
+
+gdzie: wartość$\chi^2$ -- wartość statystyki chi-kwadrat,
+$N$ -- liczba obserwacji, $m$ -- jest mniejszą z dwóch wartości $r$ i $c$.
+
+Wartość współczynnika $V$ mieści się w przedziale $<0; 1>$. Im wartość
+ta jest bliższa 0, tym siła związku pomiędzy badanymi cechami jest
+mniejsza, a im bliższa +1, tym siła badanego związku jest
+większa. 
+
+Istotność statystyczną współczynnika $V$ sprawdzamy pośrednio,
+za pomocą testu chi-kwadrat Pearsona.
+
+Przykładowo dla zależności między paleniem a SES wartość $V$ wyniosła `r V_coeff`,
+co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.
+
 
 ## Zmienna liczbowa i zmienna nominalna
 
@@ -462,7 +516,7 @@ więcej niż dwie). Stosujemy odpowiedni test statystyczny:
 W postaci diagramu ze strzałkami przedstawiono to na rysunku \@ref(fig:testy).
 
 ```{r testy, out.width="80%", fig.cap = "Testowanie istotności różnicy pomiędzy średnimi"}
-knitr::include_graphics("./TestFlowChart.pdf")
+knitr::include_graphics("./TestFlowChart.png")
 ```
 
 Każdy z testów jest interpretowany identycznie:
@@ -1675,7 +1729,7 @@ Tabela dwudzielna przedstawiająca rozkład wartości prognozowanych i wartości
 nazywa się macierzą błędów (*confussion matrix*), por. rysunek \@ref(fig:ConfMx).
 
 ```{r ConfMx, out.width="75%", fig.cap = "Macierz błędów"}
-knitr::include_graphics("./ConfussionMatrix.pdf")
+knitr::include_graphics("./ConfussionMatrix.png")
 ```
 
 Poszczególne rubryki macierzy błędów zawierają liczbę:
@@ -1708,7 +1762,7 @@ Model, który klasyfikuje czysto losowo,
 ma wartość AUC równą 50% (por. rysunek \@ref(fig:ROCcurve)).
 
 ```{r ROCcurve, out.width="75%", fig.cap = "Krzywa ROC"}
-knitr::include_graphics("./ROCcurve.pdf")
+knitr::include_graphics("./ROCcurve.png")
 ```
 
 ::: {.example}
