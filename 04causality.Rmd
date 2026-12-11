@@ -39,88 +39,119 @@ które omawiamy dalej w rozdziale, jest raptem dziewięć, czyli niedużo.
 
 ### Ryzyko względne oraz iloraz szans {#oddsSec}
 
-Ryzyko to udział (iloraz) liczby sukcesów do liczby prób (zdarzeń pozytywnych/wyróżnionych do wszystkich).
-Zwykle podawany w procentach. Warto zauważyć, że jest to 
-empiryczny odpowiednik prawdopodobieństwa.
+**Ryzyko** definiuje się jako stosunek liczby zdarzeń wyróżnionych (sukcesów) do całkowitej liczby obserwowanych zdarzeń (prób). Zazwyczaj wyraża się je w postaci ułamka lub procentu. Warto zauważyć, że tak rozumiane ryzyko stanowi empiryczny odpowiednik prawdopodobieństwa wystąpienia zdarzenia *wyróżnionego*.
+
+Zamiast ryzyka można używać pojęcia **szansa** (l. mn. **szanse**; *odds*), definiowanego jako stosunek liczby zdarzeń wyróżnionych (sukcesów) do liczby zdarzeń niewyróżnionych (porażek).
+
+Przykładowo, jeżeli ryzyko wynosi 0,5, szansa wynosi 1 (czyli 1:1). Natomiast jeżeli ryzyko wynosi 0,01, szansa wynosi około 0,0101 (czyli w przybliżeniu 0,01).
+
+Dla dużych ryzyk szansa 
+różni się znacznie od prawdopodobieństwa, ale dla małych ryzyk obie miary mają zbliżoną wartość.
+
+W eksperymencie kontrolowanym weryfikujemy zależność między zmienną niezależną (podaniem leku) a zmienną zależną (wyzdrowieniem). Wykorzystujemy do tego porównanie wielkości ryzyka lub szans w obu grupach, co ilustruje poniższy przykład.
 
 ::: {.example}
 **Podawanie witaminy C a przeziębienie/brak przeziębienia**
 
-Eksperyment, który przeprowadził Linus Pauling (laureat nagrody Nobla 
+Prosty eksperyment, który przeprowadził Linus Pauling (laureat nagrody Nobla 
 za odkrycie witaminy C), 
 polegał na tym, że podzielił 280 narciarzy na dwie 140-osobowe grupy. 
 Przez 5–7 dni podawał witaminę C jednej grupie oraz placebo drugiej grupie.
 Obserwował zachorowania na przeziębienie przez następne dwa tygodnie.
-Jeden narciarz nie dokończył eksperymentu. Historia milczy, dlaczego tak się stało :-)
+Jeden narciarz nie dokończył eksperymentu.
+Historia milczy, dlaczego tak się stało :-)
 
 W grupie 139 narciarzy, którym podano witaminę C
 (grupa C), zachorowało 17. W grupie 140 narciarzy, którym podano placebo (grupa P)
 zachorowało 31. Zatem:
 
 * Ryzyko zachorowania w grupie C wyniosło 17/139 = 12,2%.
+
 * Ryzyko zachorowania w grupie P wyniosło 31/140 = 22,14%.
 
-Na chłopski rozum: jeżeli witamina C **nie działa**, to powinien
-zachorować ten sam odsetek narciarzy w obu grupach. 
+* Szansa, że narciarz z grupy C zachoruje, wynosi 17/122 = 13,9%.
+
+* Szansa, że narciarz w grupie P zachoruje, wynosi 28,44%.
+
+Na chłopski rozum: jeżeli witamina C **nie działa**, to ryzyko
+lub szansa zachorowania w obu grupach powinna być taka sama.
 A tak, jak widać, nie jest.
 :::
 
-Prostymi miarami oceny siły zależności mogą być: 
+Prostymi miarami oceny siły zależności są: 
 
-* różnica  ryzyk (*risk difference*),
-* ryzyko względne (*relative risk*) oraz 
-* iloraz szans (*odds ratio*).
+* różnica  ryzyk (*risk difference*, RD),
+
+* ryzyko względne (*relative risk*, RR) oraz 
+
+* iloraz szans (*odds ratio*, OR).
 
 Jeżeli $r_e$ oznacza ryzyko w grupie eksperymentalnej (*test group*, grupa narażona, *exposed group*),
 a $r_k$ w grupie kontrolnej (*control group*, grupa nienarażona, *unexposed group*), 
-to **różnica ryzyk** to po prostu $r_e - r_k$.
-W przykładzie będzie to $22,14 - 12,2 = -9,94$%
-Ta miara, aczkolwiek prosta, jest rzadko stosowana. 
+to **różnica ryzyk** to po prostu $\mathrm{RD} = r_e - r_k$.
 
-Znacznie częściej używa się **ryzyka względnego** definiowanego jako
-$RR = r_e/r_k$. Oczywiste jest, że $RR < 1$ oznacza zmniejszenie
-ryzyka; $RR > 1$ oznacza zwiększenie; $RR = 1$ oznacza brak zależności.
+Przykładowo jeżeli roczne ryzyko (czyli współczynnik zapadalności) 
+na pewną chorobę
+wynosi odpowiednio 0,013% dla palących oraz 0,048% dla niepalących, to
+różnica ryzyk wynosi $-0,035$% (rzucając palenie zmiejszamy ryzyko
+  na zachorowanie o 0,00035 -- ekwiwalent 11–12 orłów wyrzuconych pod rząd).
+Różnica ryzyk jest miarą rzadko stosowaną.
 
-Zamiast ryzyka (czyli ilorazu liczby sukcesów do liczby prób) można używać
-pojęcia szansa/szansy (*odds*) definiowanego
-jako iloraz sukcesów do porażek. 
+Znacznie częściej stosuje się **ryzyko względne**
+definiowane jako $\mathrm{RR} = r_e/r_k$. 
+Wartość $\mathrm{RR}<1$ oznacza zmniejszenie ryzyka wystąpienia danego zdarzenia, $\mathrm{RR}>1$ – jego zwiększenie, natomiast $\mathrm{RR}=1$ wskazuje na brak różnicy w poziomie ryzyka między porównywanymi grupami.
 
-Jeżeli $o_e$ oznacza szanse w grupie eksperymentalnej 
-a $o_k$ w grupie kontrolnej, to **iloraz szans** (*odds ratio*) jest
+Aby wyrazić tę zmianę w procentach, od wartości $\mathrm{RR}$ należy odjąć 1, a następnie otrzymany wynik pomnożyć przez 100%. Dodatni wynik oznacza wzrost ryzyka, ujemny – jego spadek, natomiast wynik równy 0% wskazuje na brak zmiany.
+Przykładowo $\textrm{RR} = 2,25$ oznacza wzrost ryzyka wystąpienia danego zdarzenia 
+o 125% (ryzyko w jednej grupie stanowi 225% ryzyka w drugiej, albo jest 2,25 razy większe).
+Z kolei $\textrm{RR} = 0,25$ oznacza spadek ryzyka o 75%,
+czyli ryzyko w jednej grupie stanowi 25% ryzyka w drugiej, albo jest
+4 razy mniejsze.
+
+Jeżeli $o_e$ oznacza szanse w grupie eksperymentalnej,
+a $o_k$ szanse w grupie kontrolnej, to **iloraz szans** jest
 definiowany jako stosunek $\textrm{OR} = o_e/o_k$.
 
-Przykładowo jeżeli w dwukrotnym rzucie monetą otrzymano orła i reszkę, to ryzyko
-otrzymania orła wynosi 1/2 = 0,5 a szansa otrzymania orła wynosi 1/1 = 1.
+Wartość $\mathrm{OR}<1$ oznacza zmniejszenie ryzyka wystąpienia danego zdarzenia, $\mathrm{OR}>1$ – jego zwiększenie, natomiast $\mathrm{OR}=1$ wskazuje na brak różnicy w poziomie ryzyka między porównywanymi grupami.
+
+Aby wyrazić tę zmianę w procentach, od wartości $\mathrm{OR}$ należy odjąć 1, a następnie otrzymany wynik pomnożyć przez 100%. Dodatni wynik oznacza wzrost szansy, ujemny – jego spadek, natomiast wynik równy 0% wskazuje na brak zmiany.
+Przykładowo $\textrm{OR} = 2,10$ oznacza wzrost szansy wystąpienia danego zdarzenia 
+o 110% (szansa w jednej grupie stanowi 210% szansy w drugiej, albo jest 2,25 razy większa).
+Z kolei $\textrm{OR} = 0,20$ oznacza spadek szansy o 80%,
+czyli szansa w jednej grupie stanowi 20% szansy w drugiej, albo jest
+5 razy mniejsza.
+
 
 ::: {.example}
 **Narciarze Paulinga (kontynuacja)** 
 
-Przypomnijmy: ryzyko zachorowania w grupie C wynosi 12,2; ryzyko zachorowania w grupie P
-wyniosło 22,14. Ryzyko względne wynosi zatem $12,2/22,14 = 0,55$. 
-Podanie witaminy C zmniejsza ryzyko zachorowania o prawie połowę.
+Ocena zależności pomiędzy podawaniem witaminy C a zachorowaniem
 
-Szansa, że narciarz z grupy C zachoruje, wynosi 17/122 = 13,9%.
-Szansa, że narciarz w grupie P zachoruje, wynosi 28,44%.
+Różnica ryzyk $22,14 - 12,2 = -9,94$%
 
-Zatem iloraz szans
-dla narciarzy wyniesie 13,9/28,44 = 0,48.
-Podanie witaminy C zmniejsza szansę na zachorowanie o ponad połowę. 
-Albo 1/0,48 = 2,04, co oznacza, że narciarz, który nie brał witaminy C, ma
-ponaddwukrotnie większą szansę na zachorowanie.
+Ryzyko względne wynosi zatem $12,2/22,14 = 0,55$. 
 
-Jak widać, dla dużych ryzyk (rzut monetą) szansa 
-różni się znacznie od prawdopodobieństwa, ale dla małych ryzyk obie miary mają zbliżoną wartość.
+Podanie witaminy C **zmniejsza** ryzyko 
+zachorowania o $(1 - 0,55) = 0,45 \cdot 100 = 45$%
+(albo prawie połowę).
+
+Iloraz szans dla narciarzy wyniesie $13,9/28,44 = 0,49$.
+
+Podanie witaminy C zmniejsza szansę na zachorowanie o 
+$(1 - 0,49) = 0,51 \cdot 100  = 51$%
+(albo nieco ponad połowę). 
+Jeżeli przyjmiemy $1/0,49 = 2,04$, to wynik interpretujemy
+następująco: narciarz, 
+który nie brał witaminy C, ma
+ponad ponaddwukrotnie większe szanse na zachorowanie.
+
 :::
 
-Właściwości ilorazu szans: 
+**tabela dwudzielna (2 × 2)**
 
-* jeżeli równe 1, to sukces/porażka równie prawdopodobne;
-* jeżeli większe od 1, to sukces jest bardziej prawdopodobny;
-* jeżeli jest mniejsze od 1, to porażka jest bardziej prawdopodobna.
-
-Dane w badaniach wykorzystujących ryzyko/szanse mają często postać 
-następującej tabeli dwudzielnej o wymiarach $2\times 2$
-(a, b, c i d to liczebności):
+Wyniki eksperymentu można zestawić
+w postaci **tabeli dwudzielnej** o wymiarach $2\times 2$
+(a, b, c i d oznaczają liczebności):
 
 
 | Grupa                 | sukces |  porażka |
@@ -129,7 +160,7 @@ następującej tabeli dwudzielnej o wymiarach $2\times 2$
 | grupa eksperymentalna | c      |  d       |
 
 
-Dla danych w tej postaci: 
+Można łatwo wykazać, że prawdziwe są formuły: 
 
 \begin{align}
 \textrm{RR} &= (a/(a+b))/(c/(c+d))\nonumber \\
@@ -137,7 +168,7 @@ Dla danych w tej postaci:
 \end{align}
 
 ::: {.example}
- **Narciarze Paulinga (tabela dwudzielna)**
+**Narciarze Paulinga (tabela dwudzielna)**
 
 | Grupa                 | katar  |  zdrowy  |
 |-----------------------|--------|----------|
@@ -146,13 +177,81 @@ Dla danych w tej postaci:
 
 $\textrm{RR} = (17/(17 + 122))/(31/(31 + 109)) = 0,55$ oraz
 
-$\textrm{OR} = (17 \cdot 109)/(31 \cdot 122) =0,48$ 
+$\textrm{OR} = (17 \cdot 109)/(31 \cdot 122) =0,49$ 
 
 Otrzymaliśmy oczywiście identyczny wynik jak w poprzednim przykładzie.
 
+Załóżmy, że Pauling poszedł na skróty zbierając dane i zaplanował 
+swoje badanie nie jako eksperyment tylko jako badanie kliniczno-kontrolne.
+W tym celu chodził po pokojach hotelu  w godzinach kiedy narciarze powinni
+być na stoku pytając się czy mają katar. 
+Tych którzy potwierdzili pytał się czy brali witaminę C. 
+Zebrał w ten sposób dane dotyczące 48 narciarzy. Tak się złożyło, że 17 brało
+witaminę C a 31 nie. To była jego grupa eksperymentalna.
+
+Następnie poszedł 
+na stok i pytał się zjeżdżających czy brali witaminę C, uprzednio
+upewniwszy się, że nie mają kataru. 
+Załóżmy, że zebrał w ten sposób dane dotyczące 231 osób. 
+Tak się złożyło, że 122 brało witaminę C a 109 nie.
+To była jego grupa kontrolna
+
+Oczywiście wszystkie ryzyka i szanse oraz ich ilorazy są identyczne z tymi
+które policzyliśmy dla eksperymentu. 
+Ale przecież Pauling nie musiał na stoku uzbierać 231 osób.
+Mógł przykładowo uzbierać 462 osoby, to jest dwa razy więcej. 
+Załóżmy że te 462 osoby podzieliły się w proporcji dokładnie identycznej jak
+231 osób z eksperymentu, czyli 244 brało witaminę C a 218 nie. 
+
+| Grupa                 | katar  |  zdrowy  |
+|-----------------------|--------|----------|
+| grupa C               | 17     |  244     |
+| grupa P               | 31     |  218     |
+
+Tabela różni się od poprzednej tym że liczebności w kolumnie zdrowy
+są dwa razy większe.
+
+Policzmy teraz ryzyka szanse oraz ich ilorazy:
+
+Ryzyko zachorowania w grupie C wyniosło 17/(17+244) = 6,51%
+
+Ryzyko zachorowania w grupie P wyniosło 31/(31+218) = 12,45%
+
+Szansa na zachorowanie w grupie C wyniosło 17/(244) = 6,97%
+
+Szansa na zachorowanie w grupie P wyniosło 31/(218) = 14,22%
+
+Ryzyko względne wyniosło $6,51/12,45 = 0,52$. 
+
+Iloraz szans wyniósł $6,97/14,22 = 0,49$.
+
 :::
 
-### Przedziały ufności dla ryzyka względnego i ilorazu szans
+**Eksperyment a badanie kliniczno-kontrolne**
+
+Wartości ryzyk i szans obliczone na podstawie eksperymentu
+są różne od wartości obliczonych
+na podstawie badania kliniczno-kontrolnego. 
+
+Wartości ryzyka względnego obliczone na podstawie eksperymentu
+także jest różne od wartości ryzyka względnego 
+obliczonego na podstawie badania  kliniczno-kontrolnego.
+
+Natomiast w przypadku ilorazu szans otrzymaliśmy wynik identyczny
+i nie jest to przypadek.
+
+W badaniach eksperymentalnych, dzięki możliwości obserwacji uczestników w czasie, możemy obliczyć miary ryzyka, 
+takie jak ryzyko bezwzględne (zapadalność) oraz ryzyko względne.
+
+W badaniach kliniczno-kontrolnych bezpośrednie obliczenie ryzyka zachorowania (zapadalności) oraz ryzyka względnego nie jest możliwe, 
+ponieważ liczebność grupy przypadków i grupy kontrolnej 
+jest ustalana przez badacza, a nie wynika z naturalnej 
+częstości występowania choroby w populacji. 
+Możliwe jest natomiast obliczenie ilorazu szans, który w takim badaniu można wyznaczyć bezpośrednio. 
+Przy rzadkim występowaniu choroby iloraz szans stanowi dobre 
+przybliżenie ryzyka względnego.
+
+**Przedziały ufności dla ryzyka względnego i ilorazu szans**
 
 Ryzyko, ryzyko względne czy iloraz szans to parametry podobne do odsetka kobiet
 wśród kandydatów na radnych z przykładu w poprzednim rozdziale. Wiemy,
@@ -1646,10 +1745,32 @@ model zapisuje się jako (ln oznacza logarytm naturalny):
 $$\ln(\frac{p}{1-p}) = b_0 + b_1 \cdot x_1  + \ldots + b_k \cdot x_k$$
 
 Zauważmy, że $o = \frac{p}{1-p}$ to nic innego jak szansa (*odds*, por. punkt \@ref(oddsSec)).
-Parametr $b_i$ jest miarą wpływu zmiennej $X_i$ na zmienną $Y$.
-Jeżeli $X_i$ wzrośnie o jednostkę, to logarytm ilorazu szans
-wzrośnie o $b_i$ (przy założeniu, że pozostałe zmienne $X$ mają
-pewne ustalone wartości, a zmienia się tylko $X_i$).
+
+Jeśli $o_{1}$ to szansa dla $X_1 + 1$, a $o_{0}$ 
+to szansa dla $X_{1}$, to: 
+
+\begin{align}
+\ln (\textrm{OR})=\ln \left(\frac{o_{1}}{o_{0}}\right)=\ln (o_{1})-\ln (o_{0})
+\end{align}
+
+Dla przypomnienia $\textrm{OR}$ oznacza iloraz szans (por. punkt \@ref(oddsSec)).
+
+Wstawiając równanie 
+regresji logistycznej $\ln(o) = b_0 + b_1 \cdot x_1$ otrzymujemy:
+
+\begin{align}
+\ln (o_1) - \ln (o_0)=\bigl(b_0 + b_1 \cdot (x_1 + 1)\bigr)
+  - \bigl(b_0 + b_1 \cdot x_1\bigr) = b_1
+\end{align}
+
+Zatem parametr $b_1$ jest miarą wpływu zmiennej $X_1$ na zmienną $Y$.
+Jeżeli $X_1$ wzrośnie o jednostkę, to logarytm ilorazu szans
+wzrośnie o $b_1$. Jeżeli zmiennych $X$ jest więcej interpretacja 
+jest następująca: jeżeli $X_i$ wzrośnie i jednostkę, to
+logarytm szans wzrośnie o $b_i$
+przy założeniu, że pozostałe zmienne $X$ mają
+pewne ustalone wartości, a zmienia się tylko $X_i$.
+
 Jeżeli $X_i$ jest zmienną **dwuwartościową**
 to interpretacja jest jeszcze prostsza: jest to logarytm ilorazu szans
 dla wartości $X_i=1$ względem $X_i=0$. 
@@ -1660,23 +1781,28 @@ przekształcenie ($\exp$ oznacza podstawę logarytmu naturalnego):
 
 $$o = \exp^{\ln(o)}$$
 
-Zwykle iloraz szans wyraża się
-w procentach, czyli mnoży przez 100. Jeżeli ta liczba jest większa od 100, oznacza
-to wzrost szansy, a jeżeli mniejsza od 100, spadek szansy.
+Prawdopodobieństwo sukcesu wyliczone na podstawie równania regresji
+można obliczyć z równania:
 
+$$p = \frac{o}{1+o}$$
+gdzie oczywiście $o$ oznacza szansę policzoną jako $o = \exp^{\ln(o)}$.
 
 **Ocena dopasowania**
 
 Nie ma w przypadku regresji logistycznej możliwości obliczenia sumy
 kwadratów reszt czy współczynnika zbieżności.
-Model ocenia się, 
-używając jako kryterium **dewiancję** (*deviance*), której
-wielkość zależy od proporcji pomiędzy liczbą sukcesów obliczonych
-na podstawie modelu a liczbą sukcesów zaobserwowanych.
-Dewiancja będzie tym większa, im różnica między tymi
-teoretycznymi liczebnościami a liczebnościami empirycznymi będzie większa.
+Kryterium oceny dopasowania modelu jest
+**dewiancja** (*deviance*).
 
-Porównuje się wielkość dewiancji szacowanego modelu
+Dewiancja to miara niedopasowania modelu regresji logistycznej do danych, określająca, jak bardzo przewidywane przez model prawdopodobieństwa wystąpienia zdarzenia (sukcesu) odbiegają od rzeczywistych wyników obserwacji (0 lub 1). 
+Im mniejsza dewiancja, tym lepsze dopasowanie modelu do danych.
+
+Jak to rozumieć? Jeżeli rzeczywisty wynik wynosi 1, model powinien przewidzieć prawdopodobieństwo bliskie 1. Jeżeli rzeczywisty wynik wynosi 0, model powinien przewidzieć prawdopodobieństwo bliskie 0.
+Im bardziej przewidywane prawdopodobieństwo odbiega od rzeczywistego wyniku, tym większy wkład danej obserwacji do dewiancji. **Uproszczoną formułę** można przedstawić następująco (prawdziwa jest bardziej skomplikowana):
+
+$$D = \sum_i (y_i - p_i)^2$$
+
+Porównuje się też wielkość dewiancji szacowanego modelu
 z modelem zerowym (*null model*), tj. modelem, w którym po prawej stronie
 równania występuje tylko stała. Wyjaśnijmy to na przykładzie
 prostego modelu pomiędzy wystąpieniem osteoporozy a płcią, który ma postać:
@@ -1687,11 +1813,13 @@ Model zerowy ma postać:
 
 $$\ln(o) = b_0$$
 
-W modelu zerowym prawdopodobieństwo osteoporozy jest identyczne dla
-kobiet i mężczyzn, zatem w oczywisty sposób dewiancja tego modelu
-będzie większa. Pytanie, czy różnica jest istotna statystycznie.
-Jeżeli jest, to przyjmuje się, że szacowany model jest lepszy od modelu
-trywialnego (warunek minimum przydatności).
+W modelu zerowym prawdopodobieństwo wystąpienia osteoporozy jest takie samo dla kobiet i mężczyzn, ponieważ model nie uwzględnia płci jako zmiennej objaśniającej. 
+W związku z tym jego dewiancja może być większa 
+niż dewiancja modelu uwzględniającego płeć.
+
+Należy jednak sprawdzić, czy różnica między dewiancjami obu modeli jest istotna statystycznie. Jeżeli tak, oznacza to, że uwzględnienie płci istotnie poprawia dopasowanie modelu do danych. Można wówczas uznać, 
+że model szacowany jest lepszy od modelu zerowego, 
+co stanowi podstawowy warunek jego przydatności.
 
 Zamiast współczynnika zbieżności $R^2$ stosuje się
 współczynniki pn. pseudo-$R^2$, takie jak pseudo-$R^2$  McFaddena lub pseudo-$R^2$ Nagelkerke. 
@@ -1710,9 +1838,10 @@ istotnie różne od zera parametry przy zmiennych niezależnych.
 Model regresji logistycznej nie oblicza wartości zmiennej prognozowanej,
 bo ta nie jest liczbą, tylko **klasyfikuje**, tj. ustala (albo prognozuje) wartość
 zmiennej nominalnej w kategoriach „sukces”/„porażka”.
-Ważnym kryterium oceny jakości modelu  jest ocena jakości
-klasyfikacji, to jest ocena, na ile model poprawnie
-przypisuje przypadkom kategorie zmiennej prognozowanej. Im mniejsza
+
+Ważnym kryterium oceny jakości modelu jest jakość klasyfikacji, czyli stopień, w jakim model poprawnie przypisuje obserwacjom 
+wartości zmiennej prognozowanej (np. 0 lub 1).
+Im mniejsza
 rozbieżność pomiędzy wartościami rzeczywistymi a prognozowanymi, tym oczywiście lepiej.
 
 Klasyfikacja w modelu regresji logistycznej wygląda następująco:
@@ -1743,16 +1872,21 @@ oraz porażek zaklasyfikowanych jako „sukces” (*false negative*, FN).
 Jakość klasyfikacji ocenia się także za pomocą dwóch wskaźników:
 **czułości** (*sensitivity*) oraz **swoistości** (*specifity*). 
 
-Czułość to odsetek sukcesów zaklasyfikowanych jako „sukces” 
-($\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$).
-Swoistość to  odsetek porażek zaklasyfikowanych 
-jako „porażka” ($\mathrm{TN}/(\mathrm{TN} + \mathrm{TP})$).
+Czułość (sensitivity) to odsetek rzeczywistych sukcesów (przypadków pozytywnych), które model poprawnie zaklasyfikował jako „sukces” ($\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$.
+Czułość pokazuje, jak dobrze model rozpoznaje przypadki, w których dane zjawisko występuje.
+
+Swoistość (specificity) to odsetek rzeczywistych porażek (przypadków negatywnych), które model poprawnie zaklasyfikował 
+jako „porażka” ($\mathrm{TN} / (\mathrm{TN} + \mathrm{FP}$)).
+Swoistość pokazuje, jak dobrze model rozpoznaje i klasyfikuje przypadki, w których dane zjawisko nie występuje.
 
 **Ocena dopasowania: krzywa ROC**
 
-Czułość oraz swoistość zależą od prawdopodobieństwa granicznego.
-Im wyższa
-jest wartość prawdopodobieństwa granicznego, tym mniej będzie „sukcesów“.
+Im wyższa jest wartość prawdopodobieństwa granicznego ($p_g$), tym mniej przypadków zostanie zaklasyfikowanych jako „sukces” (1), a więcej jako „porażka” (0).
+
+W konsekwencji czułość maleje bo model rozpoznaje mniej rzeczywistych sukcesów,
+a swoistość rośnie, ponieważ model poprawniej 
+identyfikuje przypadki negatywne.
+Zwiększenie $p_g$ zazwyczaj powoduje wzrost swoistości kosztem czułości.
 
 Krzywa ROC przedstawia w układzie współrzędnych XY wartości
 czułości oraz swoistości dla wybranych wartości granicznych.
