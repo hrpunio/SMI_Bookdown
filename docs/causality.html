@@ -345,11 +345,11 @@ czyli szansa w jednej grupie stanowi 20% szansy w drugiej, albo jest
 <p>Różnica ryzyk <span class="math inline">\(22,14 - 12,2 = -9,94\)</span>%</p>
 <p>Ryzyko względne wynosi zatem <span class="math inline">\(12,2/22,14 = 0,55\)</span>.</p>
 <p>Podanie witaminy C <strong>zmniejsza</strong> ryzyko
-zachorowania o <span class="math inline">\((1 - 0,55) = 0,45 \cdot 100 = 45\)</span>%
+zachorowania o <span class="math inline">\((0,55 - 1) = -0,45 \cdot 100 = 45\)</span>%
 (albo prawie połowę).</p>
 <p>Iloraz szans dla narciarzy wyniesie <span class="math inline">\(13,9/28,44 = 0,49\)</span>.</p>
 <p>Podanie witaminy C zmniejsza szansę na zachorowanie o
-<span class="math inline">\((1 - 0,49) = 0,51 \cdot 100  = 51\)</span>%
+<span class="math inline">\((0,49 - 1) = -0,51 \cdot 100  = 51\)</span>%
 (albo nieco ponad połowę).
 Jeżeli przyjmiemy <span class="math inline">\(1/0,49 = 2,04\)</span>, to wynik interpretujemy
 następująco: narciarz,
@@ -701,7 +701,7 @@ liczbami całkowitymi, ale tak ma być i nie jest to błąd).</p>
 tak dużych lub większych różnic. Wynosi ono 0,0283.
 Czyli wystąpienie tak dużych różnic
 pomiędzy <strong>oczekiwanymi</strong> (przy założeniu o niezależności zmiennych)
-a obserwowanymi liczebnościami zdarza się około 4 razy na 100.</p>
+a obserwowanymi liczebnościami zdarza się około 3 razy na 100.</p>
 </div>
 <p>Jeszcze raz przypominamy ideę testu: jeżeli prawdopodobieństwo zaobserwowanych
 różnic jest małe, to zakładamy, że:</p>
@@ -732,39 +732,39 @@ sklasyfikować wszystkich badanych w następujący sposób:</p>
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">High</th>
-<th align="right">Low</th>
-<th align="right">Middle</th>
+<th align="right">current</th>
+<th align="right">former</th>
+<th align="right">never</th>
 <th align="right">razem</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">current</td>
+<td align="left">high</td>
 <td align="right">51</td>
-<td align="right">43</td>
-<td align="right">22</td>
-<td align="right">116</td>
+<td align="right">92</td>
+<td align="right">68</td>
+<td align="right">211</td>
 </tr>
 <tr class="even">
-<td align="left">former</td>
-<td align="right">92</td>
+<td align="left">low</td>
+<td align="right">43</td>
 <td align="right">28</td>
-<td align="right">21</td>
-<td align="right">141</td>
+<td align="right">22</td>
+<td align="right">93</td>
 </tr>
 <tr class="odd">
-<td align="left">never</td>
-<td align="right">68</td>
+<td align="left">middle</td>
 <td align="right">22</td>
+<td align="right">21</td>
 <td align="right">9</td>
-<td align="right">99</td>
+<td align="right">52</td>
 </tr>
 <tr class="even">
 <td align="left">razem</td>
-<td align="right">211</td>
-<td align="right">93</td>
-<td align="right">52</td>
+<td align="right">116</td>
+<td align="right">141</td>
+<td align="right">99</td>
 <td align="right">356</td>
 </tr>
 </tbody>
@@ -781,39 +781,39 @@ ostatniej kolumny):</p>
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">High</th>
-<th align="right">Low</th>
-<th align="right">Middle</th>
+<th align="right">current</th>
+<th align="right">former</th>
+<th align="right">never</th>
 <th align="right">razem</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">current</td>
-<td align="right">43,97</td>
-<td align="right">37,07</td>
-<td align="right">18,97</td>
+<td align="left">high</td>
+<td align="right">24,17</td>
+<td align="right">43,60</td>
+<td align="right">32,23</td>
 <td align="right">100</td>
 </tr>
 <tr class="even">
-<td align="left">former</td>
-<td align="right">65,25</td>
-<td align="right">19,86</td>
-<td align="right">14,89</td>
+<td align="left">low</td>
+<td align="right">46,24</td>
+<td align="right">30,11</td>
+<td align="right">23,66</td>
 <td align="right">100</td>
 </tr>
 <tr class="odd">
-<td align="left">never</td>
-<td align="right">68,69</td>
-<td align="right">22,22</td>
-<td align="right">9,09</td>
+<td align="left">middle</td>
+<td align="right">42,31</td>
+<td align="right">40,38</td>
+<td align="right">17,31</td>
 <td align="right">100</td>
 </tr>
 <tr class="even">
 <td align="left">razem</td>
-<td align="right">59,27</td>
-<td align="right">26,12</td>
-<td align="right">14,61</td>
+<td align="right">32,58</td>
+<td align="right">39,61</td>
+<td align="right">27,81</td>
 <td align="right">100</td>
 </tr>
 </tbody>
@@ -826,39 +826,39 @@ procentom odpowiadają następujące liczebności:</p>
 <thead>
 <tr class="header">
 <th align="left"></th>
-<th align="right">High</th>
-<th align="right">Low</th>
-<th align="right">Middle</th>
+<th align="right">current</th>
+<th align="right">former</th>
+<th align="right">never</th>
 <th align="right">razem</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">current</td>
-<td align="right">68,75281</td>
-<td align="right">30,30337</td>
-<td align="right">16,94382</td>
-<td align="right">116</td>
+<td align="left">high</td>
+<td align="right">68,75</td>
+<td align="right">83,57</td>
+<td align="right">58,68</td>
+<td align="right">211</td>
 </tr>
 <tr class="even">
-<td align="left">former</td>
-<td align="right">83,57022</td>
-<td align="right">36,83427</td>
-<td align="right">20,59551</td>
-<td align="right">141</td>
+<td align="left">low</td>
+<td align="right">30,30</td>
+<td align="right">36,83</td>
+<td align="right">25,86</td>
+<td align="right">93</td>
 </tr>
 <tr class="odd">
-<td align="left">never</td>
-<td align="right">58,67697</td>
-<td align="right">25,86236</td>
-<td align="right">14,46067</td>
-<td align="right">99</td>
+<td align="left">middle</td>
+<td align="right">16,94</td>
+<td align="right">20,60</td>
+<td align="right">14,46</td>
+<td align="right">52</td>
 </tr>
 <tr class="even">
 <td align="left">razem</td>
-<td align="right">211,00000</td>
-<td align="right">93,00000</td>
-<td align="right">52,00000</td>
+<td align="right">116,00</td>
+<td align="right">141,00</td>
+<td align="right">99,00</td>
 <td align="right">356</td>
 </tr>
 </tbody>
@@ -907,6 +907,82 @@ za pomocą testu chi-kwadrat Pearsona.</p>
 <p>Przykładowo dla zależności między paleniem a SES
 wartość <span class="math inline">\(V\)</span> wyniosła 0,16,
 co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.</p>
+<div class="example">
+<p><span id="exm:unlabeled-div-32" class="example"><strong>4.7  </strong></span><strong>Czynniki ryzyka powstawania odleżyn</strong></p>
+<p>Pazzini A. i współautorzy analizowali czynniki ryzyka występowania
+odleżyn w badaniu <em>What are the risk factors for pressure injuries in intensive care? An observational retrospective study in an Italian intensive care</em>
+(<a href="https://scenario.aniarti.it/scenario/en/article/view/584" class="uri">https://scenario.aniarti.it/scenario/en/article/view/584</a>; dane
+są dostępne tutaj <a href="https://data.mendeley.com/datasets/zbd4vjmzsy/3" class="uri">https://data.mendeley.com/datasets/zbd4vjmzsy/3</a>).</p>
+<p>Część analizowanych czynników ryzyka mierzono na skali nominalnej.
+Należały do nich: cukrzyca, sztuczne odżywianie oraz płeć.</p>
+<p>Każdy z potencjalnych czynników ryzyka, przyjmujący dwie lub więcej kategorii, zestawiono z dwuwartościową zmienną odleżyna (występuje, nie występuje). Dla każdej utworzonej tablicy kontyngencji przeprowadzono test niezależności chi-kwadrat.
+Na podstawie wartości <span class="math inline">\(p\)</span> oraz wartości współczynników <span class="math inline">\(ϕ\)</span> i <span class="math inline">\(V\)</span> Craméra oceniono
+siłę zależności. Wyniki analizy przedstawiono w tabeli.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Czynnik</th>
+<th align="right">Chi2</th>
+<th align="right">df</th>
+<th align="right">p</th>
+<th align="right">Phi</th>
+<th align="right">V_Cramera</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">cukrzyca</td>
+<td align="right">0,139</td>
+<td align="right">1</td>
+<td align="right">0,710</td>
+<td align="right">0,023</td>
+<td align="right">0,023</td>
+</tr>
+<tr class="even">
+<td align="left">sztuczne_odzywianie</td>
+<td align="right">5,307</td>
+<td align="right">3</td>
+<td align="right">0,151</td>
+<td align="right">NA</td>
+<td align="right">0,144</td>
+</tr>
+<tr class="odd">
+<td align="left">plec</td>
+<td align="right">1,686</td>
+<td align="right">1</td>
+<td align="right">0,194</td>
+<td align="right">0,081</td>
+<td align="right">0,081</td>
+</tr>
+</tbody>
+</table>
+<p>Przeprowadzona analiza nie wykazała istotnego statystycznie związku pomiędzy występowaniem odleżyn a żadnym z analizowanych czynników ryzyka:
+cukrzycą (<span class="math inline">\(p = 0,710\)</span>), sztucznym odżywianiem (<span class="math inline">\(p = 0,151\)</span>)
+oraz płcią (<span class="math inline">\(p = 0,194\)</span>). Wartości współczynników <span class="math inline">\(\phi\)</span> oraz <span class="math inline">\(V\)</span> Craméra dla wszystkich zmiennych przyjmowały wartości bliskie zera,
+co wskazuje na brak lub znikomą siłę zależności w badanej grupie.</p>
+<p>Uwaga: NA oznacza wartość nieokreśloną lub brak danych (<em>not available</em>),
+ponieważ współczynnik <span class="math inline">\(\phi\)</span> oblicza się wyłącznie dla tablic o wymiarach
+<span class="math inline">\(2 \times 2\)</span> a zmienna <code>sztuczne_odzywianie</code> ma trzy wartości.</p>
+</div>
+<p>Taką analizę jak przedstawiona w przykładzie określa się mianem dwuzmiennowej
+(<em>bivariate</em>). Można przypuszczać, że płeć, sztuczne żywienie oraz cukrzyca oddziałują na powstawanie odleżyn łącznie. Metody pozwalające ocenić jednoczesny wpływ wielu czynników na zmienną objaśnianą nazywa się metodami wielozmiennowymi lub wieloczynnikowymi (<em>multivariate</em>). Są one bardziej precyzyjne, ponieważ uwzględniają wzajemne zależności pomiędzy zmiennymi objaśniającymi (np. efekty zakłócające i interakcje).
+Przykładem takiej metody jest regresja liniowa lub logistyczna opisane dalej
+w skrypcie.</p>
+<div class="example">
+<p><span id="exm:unlabeled-div-33" class="example"><strong>4.8  </strong></span>Weryfikacja poziomu wiedzy</p>
+<p>Częstym schematem („samograjem”) badawczym jest weryfikacja poziomu wiedzy z określonego zakresu wśród studentów, pracowników ochrony zdrowia, młodzieży czy rodziców. Wiedzę tę mierzy się serią pytań – a ściślej rzecz ujmując: zadań zamkniętych wyboru wielokrotnego z jedną poprawną odpowiedzią. Liczba wariantów odpowiedzi może wynosić dwa (poprawna, niepoprawna)
+lub więcej (najczęściej trzy albo cztery).</p>
+<p>Niezależnie od liczby wariantów, odpowiedzi można zredukować do zmiennej dychotomicznej, dzieląc je na poprawne (respondent wskazał wariant poprawny) oraz niepoprawne (respondent wskazał wariant błędny).</p>
+<p>Załóżmy, że chcemy zweryfikować zależność pomiędzy poziomem wiedzy a wybranymi czynnikami, takimi jak płeć, miejsce pracy czy wykształcenie. Do tego celu może posłużyć seria testów chi-kwadrat analizujących tabele dwudzielnie dla dwuwartościowej zmiennej odpowiedź
+(poprawna / niepoprawna) oraz wybranego czynnika.</p>
+<p>Załóżmy, że kwestionariusz zawierał 20 pytań mierzących wiedzę, oraz że
+chcemy zweryfikować zależność poziomu wiedzy od płci respondentów.
+Załóżmy, że w przypadku 15 pytań różnica w odsetku poprawnych odpowiedzi między grupami okazała się istotna statystycznie.
+W takiej sytuacji (np. w punkcie Wnioski) można sformułować
+następujący komentarz:</p>
+<p>Szczegółowa analiza za pomocą serii testów chi-kwadrat wykazała istotne statystycznie zróżnicowanie odsetka poprawnych odpowiedzi między kobietami a mężczyznami w przypadku 15 z 20 pytań (<span class="math inline">\(p &lt; 0,05\)</span>). W większości z tych pozycji (w 13 na 15 pytań) wyższy odsetek prawidłowych wskazań odnotowano w grupie kobiet, co wskazuje na wyraźną przewagę tej grupy w zakresie badanej wiedzy.
+Jedynie w 5 pytaniach poziom wiedzy obu płci był zbliżony (<span class="math inline">\(p &gt; 0,05\)</span>).</p>
+</div>
 </div>
 </div>
 <div id="zmienna-liczbowa-i-zmienna-nominalna" class="section level2 hasAnchor" number="4.2">
@@ -958,7 +1034,7 @@ rozkłady wartości zmiennej w grupach.</p>
 założenie, że rozkład wartości w obu grupach jest normalny.
 Test <span class="math inline">\(t\)</span> Welcha jest testem parametrycznym. Sprawdzamy, czy średnie w grupach są równe.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-32" class="example"><strong>4.7  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
+<p><span id="exm:unlabeled-div-34" class="example"><strong>4.9  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
 <p>Studenci pielęgniarstwa i ratownictwa PSW w 2023 roku wypełnili
 ankietę zawierającą
 test depresji Becka, mierzący <strong>poziom depresji</strong> (wartość liczbowa),
@@ -1035,7 +1111,7 @@ Można to ocenić na podstawie wykresu kwantylowego oraz
 posługując się testem Shapiro-Wilka
 (bo statystycy na każde pytanie mają zawsze <strong>jakiś</strong> stosowny test).</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-33" class="example"><strong>4.8  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
+<p><span id="exm:unlabeled-div-35" class="example"><strong>4.10  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
 <p>Hipoteza zerowa w teście Shapiro-Wilka (S-W) zakłada, że rozkład cechy
 jest normalny.
 Interpretacja tego testu jest „standardowa“, mianowicie małe wartości <span class="math inline">\(p\)</span>
@@ -1068,7 +1144,7 @@ było niepoprawne i należy do weryfikacji hipotezy o równości wartości zmien
 zamiast testu <span class="math inline">\(t\)</span> Welcha zastosować test U Manna-Whitneya.</p>
 <p>Wykres kwantylowy jest graficzną metodą weryfikacji normalności rozkładu
 zmiennej. Dla <strong>poziomu depresji</strong> wygląda jak na poniższym rysunku:</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-46-1.png" width="672" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-47-1.png" width="672" /></p>
 <p>Prosta odpowiada teoretycznym wartościom kwantyli rozkładu poziomu depresji przy założeniu,
 że mają one rozkład normalny. Punkty odpowiadają zaobserwowanym wartościom kwantyli.
 Im bardziej punkty nie pokrywają się z prostą
@@ -1083,7 +1159,7 @@ z uwagi na małą liczebność grupy (zaledwie 12 obserwacji).</p>
 <p>Test U Manna-Whitneya jest testem nieparametrycznym. Sprawdzamy, czy rozkłady
 zmiennej w grupach są identyczne.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-34" class="example"><strong>4.9  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
+<p><span id="exm:unlabeled-div-36" class="example"><strong>4.11  </strong></span><strong>Poziom depresji a miejsce pracy</strong></p>
 <p>Ponieważ grup jest dokładnie 2, a rozkład nie jest normalny, stosujemy test U Manna-Whitneya.</p>
 <table>
 <thead>
@@ -1124,7 +1200,7 @@ przychodni (w przypadku testu U Manna-Whitneya porównujemy wartości mediany).<
 Test ANOVA jest testem parametrycznym.
 Sprawdzamy, czy średnie we wszystkich grupach są równe.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-35" class="example"><strong>4.10  </strong></span><strong>Poziom depresji a staż pracy</strong></p>
+<p><span id="exm:unlabeled-div-37" class="example"><strong>4.12  </strong></span><strong>Poziom depresji a staż pracy</strong></p>
 <p>W ankiecie, którą wypełnili
 studenci pielęgniarstwa i ratownictwa PSW w 2023 roku,
 było też pytanie o staż pracy. Oryginalną liczbową wartość zmiennej
@@ -1220,7 +1296,7 @@ należy zastosować bardziej ogólny test Kruskala-Wallisa.</p>
 <p>Test Kruskala-Wallisa jest testem nieparametrycznym. Sprawdzamy, czy rozkłady zmiennej
 w grupach są identyczne.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-36" class="example"><strong>4.11  </strong></span><strong>Poziom depresji a staż pracy</strong></p>
+<p><span id="exm:unlabeled-div-38" class="example"><strong>4.13  </strong></span><strong>Poziom depresji a staż pracy</strong></p>
 <p>Na poniższym wydruku wartość statystyki testu jest oznaczona jako
 <code>Kruskal-Wallis chi-squared</code>, a wartość p symbolem <code>p-value</code>:</p>
 <pre><code>## 
@@ -1249,7 +1325,7 @@ kształtu (krzywej). O braku związku
 punkty układające się według krzywej świadczą
 o zależności nieliniowej.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-37" class="example"><strong>4.12  </strong></span><strong>Zamożność a konsumpcja mięsa</strong></p>
+<p><span id="exm:unlabeled-div-39" class="example"><strong>4.14  </strong></span><strong>Zamożność a konsumpcja mięsa</strong></p>
 <p>Organizacja Narodów Zjednoczonych do spraw Wyżywienia i Rolnictwa znana jako FAO
 udostępnia dane dotyczące konsumpcji żywności
 na świecie (<a href="https://www.fao.org/faostat/en/#home" class="uri">https://www.fao.org/faostat/en/#home</a>). Bank Światowy
@@ -1257,7 +1333,7 @@ udostępnia dane dotyczące dochodu narodowego (<a href="https://data.worldbank.
 <p>Konsumpcja mięsa jest mierzona jako średnia roczna konsumpcja w kilogramach na mieszkańca w każdym kraju (<em>per capita</em>).
 Dochód zaś jest mierzony jako średni dochód w tysiącach dolarów na mieszkańca w każdym kraju (<em>per capita</em>).
 Dane dotyczą roku 2013.</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-52-1.png" width="90%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-53-1.png" width="90%" /></p>
 <p>Przy dużej dozie wyobraźni można dostrzec relację liniową pomiędzy
 konsumpcją mięsa a GDP, co oznaczono na wykresie linią prostą. Można też założyć, że
 relacja pomiędzy konsumpcją mięsa a GDP ma charakter nieliniowy (linia krzywa).
@@ -1297,7 +1373,7 @@ Rysunek 4.3: Wykresy rozrzutu dla korelacji o różnej sile
 </div>
 <p>Interpretacja opisowa: wartości powyżej 0,9 świadczą o silnej zależności.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-38" class="example"><strong>4.13  </strong></span><strong>Zamożność a konsumpcja mięsa (kontynuacja)</strong></p>
+<p><span id="exm:unlabeled-div-40" class="example"><strong>4.15  </strong></span><strong>Zamożność a konsumpcja mięsa (kontynuacja)</strong></p>
 <p>Współczynnik korelacji liniowej wynosi 0,6823158 (umiarkowana korelacja).</p>
 <p>Czy ta wartość jest istotnie różna od zera? Jest na to stosowny
 test statystyczny, który sprowadza się do określenia, jakie jest
@@ -1312,7 +1388,7 @@ to prawdopodobieństwo wynosi 3.850676e-26
 <p>Wstępnym etapem analizy zależności między zmiennymi jest często
 hurtowa ocena współczynników korelacji w postaci kwadratowej <strong>macierzy korelacji</strong>.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-39" class="example"><strong>4.14  </strong></span><strong>Korelacja pomiędzy wiekiem, edukacją, szczęściem a stanem zdrowia</strong></p>
+<p><span id="exm:unlabeled-div-41" class="example"><strong>4.16  </strong></span><strong>Korelacja pomiędzy wiekiem, edukacją, szczęściem a stanem zdrowia</strong></p>
 <p>S. Mohammadi i inni badali zależność pomiędzy wiekiem, poziomem edukacji, szczęściem a stanem zdrowia.
 (The relationship between happiness and self-rated health: A population-based study of 19499 Iranian adults;
 <a href="https://doi.org/10.1371/journal.pone.0265914" class="uri">https://doi.org/10.1371/journal.pone.0265914</a>).</p>
@@ -1322,7 +1398,7 @@ hurtowa ocena współczynników korelacji w postaci kwadratowej <strong>macierzy
 ## Happiness  0,0449  0,0742    1,0000 0,1786
 ## Health     0,0013  0,0000    0,1786 1,0000</code></pre>
 <p>Albo w bardziej efektownej postaci tekstowo-graficznej:</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-55-1.png" width="75%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-56-1.png" width="75%" /></p>
 <p>Ze wszystkich zmiennych analizowanych w badaniu Mohammadiego i innych
 jedynie zależność pomiędzy wiekiem a wykształceniem
 (raczej trywialna) oraz szczęściem i zdrowiem (raczej oczywista) okazały się
@@ -1461,7 +1537,7 @@ jakości dopasowania.
 Regresja z <strong>nieistotnym</strong> współczynnikiem nie
 może być podstawą do interpretowania zależności pomiędzy <span class="math inline">\(X\)</span> oraz <span class="math inline">\(Y\)</span>.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-40" class="example"><strong>4.15  </strong></span><strong>Waga a wzrost rugbystów</strong></p>
+<p><span id="exm:unlabeled-div-42" class="example"><strong>4.17  </strong></span><strong>Waga a wzrost rugbystów</strong></p>
 <p>Zależność między wagą (<code>weight</code>) a wzrostem (<code>height</code>):</p>
 <p><span class="math display">\[ \textrm{height} = b_0 + b_1 \textrm{weight}\]</span>
 Oszacowanie tego równania na próbie 635 uczestników
@@ -1509,17 +1585,17 @@ oznaczona jako 0)
 jest grubo poniżej zwyczajowego poziomu istotności (p &lt; 0,05).</p>
 <p>Kolumna <code>CI95</code> zawiera 95% przedziały ufności: z 95-proc. prawdopodobieństwem wartość współczynnika nachylenia
 prostej znajduje się w przedziale 0.260–0.330.</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-58-1.png" width="75%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-59-1.png" width="75%" /></p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-41" class="example"><strong>4.16  </strong></span><strong>Zamożność a konsumpcja mięsa</strong></p>
+<p><span id="exm:unlabeled-div-43" class="example"><strong>4.18  </strong></span><strong>Zamożność a konsumpcja mięsa</strong></p>
 <p>Poniższe równanie opisuje zależność pomiędzy dochodem narodowym na głowę (tys. USD <em>per capita</em>)
 a konsumpcją mięsa w kilogramach:</p>
 <p><span class="math display">\[\textrm{konsumpcja} = b_0 + b_1 \textrm{gdp}\]</span></p>
 <p>Model oszacowano dla krajów świata w roku 2013 na podstawie danych
 pobranych z bazy FAO Food Balance Sheet oraz Banku Światowego, otrzymując
 następujące wyniki:</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-60-1.png" width="75%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-61-1.png" width="75%" /></p>
 <table>
 <thead>
 <tr class="header">
@@ -1627,7 +1703,7 @@ ze zbioru predyktorów ten, który jest „najbardziej nieistotny“ (ma najwię
 Procedurę powtarzamy dla modelu bez usuniętej zmiennej.
 Procedurę przerywamy, gdy wszystkie współczynniki regresji są statystycznie istotne.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-42" class="example"><strong>4.17  </strong></span><strong>Zależność pomiędzy ciśnieniem skurczowym, BMI oraz wiekiem</strong></p>
+<p><span id="exm:unlabeled-div-44" class="example"><strong>4.19  </strong></span><strong>Zależność pomiędzy ciśnieniem skurczowym, BMI oraz wiekiem</strong></p>
 <p><span class="math display">\[\textrm{ciśnienie} = b_0 + b_1 \textrm{BMI} + b_2\textrm{wiek}\]</span></p>
 <p>Dane pochodzą z badania: Zależność pomiędzy BMI i wiekiem a występowaniem cukrzycy
 wśród dorosłych osób w Chinach. Badanie kohortowe (Chen i inni, <em>Association of body mass index
@@ -1817,7 +1893,7 @@ regresji ma postać:</p>
 wielkości stresu osoby z wykształceniem licencjackim
 w porównaniu do osoby z wykształceniem średnim.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-43" class="example"><strong>4.18  </strong></span><strong>Zależność pomiędzy ciśnieniem skurczowym, BMI, wiekiem, płcią, paleniem i piciem</strong></p>
+<p><span id="exm:unlabeled-div-45" class="example"><strong>4.20  </strong></span><strong>Zależność pomiędzy ciśnieniem skurczowym, BMI, wiekiem, płcią, paleniem i piciem</strong></p>
 <p>Poprzednio rozważany model
 rozszerzymy o trzy zmienne: płeć (kobieta/mężczyzna),
 status względem picia alkoholu (pije, pił, nigdy nie pił)
@@ -2036,7 +2112,7 @@ jaka wielkość efektu ma <strong>znaczenie praktyczne</strong>, i na tej podsta
 liczebność próby. Takie zaawansowane podejście
 wykracza poza ramy tego podręcznika.</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-44" class="example"><strong>4.19  </strong></span><strong>Regresja krokowa</strong></p>
+<p><span id="exm:unlabeled-div-46" class="example"><strong>4.21  </strong></span><strong>Regresja krokowa</strong></p>
 <p>W modelu zależność pomiędzy ciśnienie skurczowym, BMI, wiekiem, płcią, paleniem i piciem
 (próba 4490) zmienne <code>PD</code> oraz <code>PS</code> są nieistotne, przy czym współczynnik
 przy zmiennej <code>PD</code> ma wartość <span class="math inline">\(p\)</span> równą 0,309 zaś przy zmiennej
@@ -2337,7 +2413,7 @@ Rysunek 4.6: Krzywa ROC
 </p>
 </div>
 <div class="example">
-<p><span id="exm:unlabeled-div-45" class="example"><strong>4.20  </strong></span><strong>Osteoporoza i witamina D</strong></p>
+<p><span id="exm:unlabeled-div-47" class="example"><strong>4.22  </strong></span><strong>Osteoporoza i witamina D</strong></p>
 <p>Al Zarooni A.A.R i inni badali wpływ różnych czynników,
 takich jak deficyt witaminy D, wiek oraz płeć,
 na ryzyko
@@ -2359,7 +2435,7 @@ wyniesie<br />
 9,95 (mężczyźni). Dla przypomnienia empiryczne
 wartości były równe odpowiednio 21 oraz 5.</p>
 <p>Krzywa ROC dla modelu zerowego wygląda następująco:</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-71-1.png" width="75%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-72-1.png" width="75%" /></p>
 <p>Model zerowy, jak sama nazwa wskazuje, może tylko służyć do porównania
 z bardziej skomplikowanymi modelami.</p>
 <p>Takim bardziej skomplikowanym modelem będzie przykładowo
@@ -2491,7 +2567,7 @@ Model regresji logistycznej poprawnie klasyfikuje
 15,38% przypadków osteoporozy
 oraz 98,91% przypadków braku osteoporozy.</p>
 <p>Krzywa ROC</p>
-<p><img src="_main_files/figure-html/unnamed-chunk-76-1.png" width="75%" /></p>
+<p><img src="_main_files/figure-html/unnamed-chunk-77-1.png" width="75%" /></p>
 </div>
 </div>
 <div id="przypadek-specjalny-co-najmniej-dwie-zmienne-porządkowe" class="section level2 hasAnchor" number="4.6">
@@ -2511,7 +2587,7 @@ liniowej Pearsona (<span class="math inline">\(\tau_x\)</span> oraz <span class=
 korelacji liniowej Pearsona – miara niemianowana, o wartościach
 ze zbioru [-1;1].</p>
 <div class="example">
-<p><span id="exm:unlabeled-div-46" class="example"><strong>4.21  </strong></span><strong>Spożycie mięsa</strong></p>
+<p><span id="exm:unlabeled-div-48" class="example"><strong>4.23  </strong></span><strong>Spożycie mięsa</strong></p>
 <p>Współczynnik Pearsona i Spearmana dla zależności między spożyciem mięsa w 1980
 a spożyciem mięsa w 2013 roku (zmienna objaśniana):</p>
 <ul>

@@ -132,13 +132,13 @@ Różnica ryzyk $22,14 - 12,2 = -9,94$%
 Ryzyko względne wynosi zatem $12,2/22,14 = 0,55$. 
 
 Podanie witaminy C **zmniejsza** ryzyko 
-zachorowania o $(1 - 0,55) = 0,45 \cdot 100 = 45$%
+zachorowania o $(0,55 - 1) = -0,45 \cdot 100 = 45$%
 (albo prawie połowę).
 
 Iloraz szans dla narciarzy wyniesie $13,9/28,44 = 0,49$.
 
 Podanie witaminy C zmniejsza szansę na zachorowanie o 
-$(1 - 0,49) = 0,51 \cdot 100  = 51$%
+$(0,49 - 1) = -0,51 \cdot 100  = 51$%
 (albo nieco ponad połowę). 
 Jeżeli przyjmiemy $1/0,49 = 2,04$, to wynik interpretujemy
 następująco: narciarz, 
@@ -445,7 +445,7 @@ Za pomocą testu chi-kwadrat obliczamy prawdopodobieństwo wystąpienia
 tak dużych lub większych różnic. Wynosi ono `r round(chipv, 4)`.
 Czyli wystąpienie tak dużych różnic
 pomiędzy **oczekiwanymi** (przy założeniu o niezależności zmiennych)
-a obserwowanymi liczebnościami zdarza się około 4 razy na 100.
+a obserwowanymi liczebnościami zdarza się około 3 razy na 100.
 
 :::
 
@@ -485,12 +485,15 @@ smokerData <- read.csv(file='smoker.csv',sep=';',header=T)
 #summary(smokerData)
 #nrow(smokerData)
 #
-smoke <- table(smokerData)
+nazwy.kolumn <- c('current', 'former', 'never', 'razem')
+nazwy.wierszy <- c('high', 'low', 'middle', 'razem')
+smoke <- t(table(smokerData))
 
 smoke.table <- as.data.frame.matrix(addmargins(smoke))
-rownames(smoke.table) <- c('current', 'former', 'never', 'razem')
+#rownames(smoke.table) <- c('current', 'former', 'never', 'razem')
+rownames(smoke.table) <- nazwy.wierszy
 
-kable(smoke.table, col.names =  c('High', 'Low', 'Middle', 'razem'), booktabs = TRUE)
+kable(smoke.table, col.names = nazwy.kolumn, booktabs = TRUE)
 ```
 
 Uwaga: status-społeczno-ekonomiczny, to miara prestiżu używana w socjologii
@@ -510,9 +513,10 @@ smoke.p <- proportions(smoke, margin = 1)
 smoke.p.m <- addmargins(smoke.p, margin = 1)
 Sum <- margin.table(smoke,2) /smoke.total
 smoke.x <- cbind(rbind(smoke.p, Sum), c(1,1,1)) * 100
-rownames(smoke.x) <- c('current', 'former', 'never', 'razem')
+##rownames(smoke.x) <- c('current', 'former', 'never', 'razem')
+rownames(smoke.x) <- nazwy.wierszy
 
-kable(smoke.x, digits=2, col.names = c('High', 'Low', 'Middle', 'razem'), booktabs = TRUE)
+kable(smoke.x, digits=2, col.names = nazwy.kolumn, booktabs = TRUE)
 ```
 
 Rozumowanie jest identyczne jak dla narciarzy Paulinga. Jeżeli nie ma zależności
@@ -526,11 +530,11 @@ V_coeff <- sqrt(chi_smokers$statistic /(sum(smoke) * min(nrow(smoke)-1,ncol(smok
       
 smokers.expected <- chi_smokers$expected
 smokers.ex.table <- as.data.frame.matrix(addmargins(smokers.expected))
-rownames(smokers.ex.table) <- c('current', 'former', 'never', 'razem')
+rownames(smokers.ex.table) <- nazwy.wierszy
 
 chipv <- chi_smokers$p.value
 ##chipv.txt <- sprintf("%f", chipv)
-kable(smokers.ex.table, col.names =  c('High', 'Low', 'Middle', 'razem'), booktabs = TRUE)
+kable(smokers.ex.table, digits=2, col.names =  nazwy.kolumn, booktabs = TRUE)
 ```
 
 Wartość prawdopodobieństwa dla testu chi-kwadrat określająca, że przy założeniu
@@ -592,6 +596,113 @@ Przykładowo dla zależności między paleniem a SES
 wartość $V$ wyniosła `r round(V_coeff,2)`,
 co by świadczyło niezbyt silnej (ale istotnie różnej od zera) zależności.
 
+
+::: {.example}
+**Czynniki ryzyka powstawania odleżyn**
+
+Pazzini A. i współautorzy analizowali czynniki ryzyka występowania 
+odleżyn w badaniu *What are the risk factors for pressure injuries in intensive care? An observational retrospective study in an Italian intensive care* 
+(https://scenario.aniarti.it/scenario/en/article/view/584; dane 
+są dostępne tutaj https://data.mendeley.com/datasets/zbd4vjmzsy/3).
+
+Część analizowanych czynników ryzyka mierzono na skali nominalnej. 
+Należały do nich: cukrzyca, sztuczne odżywianie oraz płeć.
+
+Każdy z potencjalnych czynników ryzyka, przyjmujący dwie lub więcej kategorii, zestawiono z dwuwartościową zmienną odleżyna (występuje, nie występuje). Dla każdej utworzonej tablicy kontyngencji przeprowadzono test niezależności chi-kwadrat. 
+Na podstawie wartości $p$ oraz wartości współczynników $ϕ$ i $V$ Craméra oceniono
+siłę zależności. Wyniki analizy przedstawiono w tabeli.
+
+```{r, message=FALSE, echo=FALSE}
+# 1. Wczytanie danych z pliku CSV
+# Uwaga: Jeśli separatorem jest średnik, użyj read.csv2("dane.csv")
+dane <- read.csv2("data_set_icu_pressure_injury_factor_pl.csv", stringsAsFactors = TRUE)
+
+# 2. Definicja zmiennej zależnej oraz listy czynników ryzyka
+zmienna_zalezna <- "odlezyna"
+czynniki <- c("cukrzyca", "sztuczne_odzywianie", "plec")
+
+# 3. Funkcja obliczająca statystyki dla pojedynczego czynnika
+analizuj_czynnik <- function(czynnik, df_dane, cel) {
+  # Utworzenie tablicy kontyngencji
+  tablica <- table(df_dane[[czynnik]], df_dane[[cel]])
+  
+  # Test chi-kwadrat Pearsona (correct = FALSE wyłącza poprawkę Yatesa, 
+  # co zapewnia pełną zgodność wzorów dla phi i V Craméra)
+  test <- chisq.test(tablica, correct = FALSE)
+  
+  chi2 <- as.numeric(test$statistic)
+  df_val <- as.numeric(test$parameter)
+  p_val <- as.numeric(test$p.value)
+  n <- sum(tablica)
+  
+  # Obliczenie współczynnika fi (tylko dla tablic 2x2)
+  if (nrow(tablica) == 2 && ncol(tablica) == 2) {
+    phi <- sqrt(chi2 / n)
+  } else {
+    phi <- NA
+  }
+  
+  # Obliczenie współczynnika V Craméra
+  k <- min(nrow(tablica), ncol(tablica))
+  v_cramer <- sqrt(chi2 / (n * (k - 1)))
+  
+  # Zwrócenie wyników jako jednowierszowa ramka danych
+  data.frame(
+    Czynnik = czynnik,
+    Chi2 = round(chi2, 4),
+    df = df_val,
+    p = round(p_val, 4),
+    Phi = round(phi, 4),
+    V_Cramera = round(v_cramer, 4),
+    stringsAsFactors = FALSE
+  )
+}
+
+# 4. Wykonanie analizy dla wszystkich czynników i połączenie w jedną tabelę
+wyniki_lista <- lapply(czynniki, analizuj_czynnik, df_dane = dane, cel = zmienna_zalezna)
+tabela_wynikow <- do.call(rbind, wyniki_lista)
+
+# 5. Wyświetlenie ostatecznej tabeli
+kable(tabela_wynikow, digits=3, row.names = FALSE)
+```
+
+Przeprowadzona analiza nie wykazała istotnego statystycznie związku pomiędzy występowaniem odleżyn a żadnym z analizowanych czynników ryzyka: 
+cukrzycą ($p = 0,710$), sztucznym odżywianiem ($p = 0,151$) 
+oraz płcią  ($p = 0,194$). Wartości współczynników $\phi$ oraz $V$ Craméra dla wszystkich zmiennych przyjmowały wartości bliskie zera, 
+co wskazuje na brak lub znikomą siłę zależności w badanej grupie.
+
+Uwaga: NA oznacza wartość nieokreśloną lub brak danych (*not available*), 
+ponieważ współczynnik \(\phi \) oblicza się wyłącznie dla tablic o wymiarach 
+$2 \times 2$ a zmienna `sztuczne_odzywianie` ma trzy wartości.
+ 
+::: 
+
+Taką analizę jak przedstawiona w przykładzie określa się mianem dwuzmiennowej 
+(*bivariate*). Można przypuszczać, że płeć, sztuczne żywienie oraz cukrzyca oddziałują na powstawanie odleżyn łącznie. Metody pozwalające ocenić jednoczesny wpływ wielu czynników na zmienną objaśnianą nazywa się metodami wielozmiennowymi lub wieloczynnikowymi (*multivariate*). Są one bardziej precyzyjne, ponieważ uwzględniają wzajemne zależności pomiędzy zmiennymi objaśniającymi (np. efekty zakłócające i interakcje). 
+Przykładem takiej metody jest regresja liniowa lub logistyczna opisane dalej
+w skrypcie.
+
+::: {.example}
+Weryfikacja poziomu wiedzy
+
+Częstym schematem („samograjem”) badawczym jest weryfikacja poziomu wiedzy z określonego zakresu wśród studentów, pracowników ochrony zdrowia, młodzieży czy rodziców. Wiedzę tę mierzy się serią pytań – a ściślej rzecz ujmując: zadań zamkniętych wyboru wielokrotnego z jedną poprawną odpowiedzią. Liczba wariantów odpowiedzi może wynosić dwa (poprawna, niepoprawna) 
+lub więcej (najczęściej trzy albo cztery).
+
+Niezależnie od liczby wariantów, odpowiedzi można zredukować do zmiennej dychotomicznej, dzieląc je na poprawne (respondent wskazał wariant poprawny) oraz niepoprawne (respondent wskazał wariant błędny).
+
+Załóżmy, że chcemy zweryfikować zależność pomiędzy poziomem wiedzy a wybranymi czynnikami, takimi jak płeć, miejsce pracy czy wykształcenie. Do tego celu może posłużyć seria testów chi-kwadrat analizujących tabele dwudzielnie dla dwuwartościowej zmiennej odpowiedź 
+(poprawna / niepoprawna) oraz wybranego czynnika. 
+
+Załóżmy, że kwestionariusz zawierał 20 pytań mierzących wiedzę, oraz że
+chcemy zweryfikować zależność poziomu wiedzy od płci respondentów.
+Załóżmy, że w przypadku 15 pytań różnica w odsetku poprawnych odpowiedzi między grupami okazała się istotna statystycznie. 
+W takiej sytuacji (np. w punkcie Wnioski) można sformułować 
+następujący komentarz:
+
+Szczegółowa analiza za pomocą serii testów chi-kwadrat wykazała istotne statystycznie zróżnicowanie odsetka poprawnych odpowiedzi między kobietami a mężczyznami w przypadku 15 z 20 pytań ($p < 0,05$). W większości z tych pozycji (w 13 na 15 pytań) wyższy odsetek prawidłowych wskazań odnotowano w grupie kobiet, co wskazuje na wyraźną przewagę tej grupy w zakresie badanej wiedzy. 
+Jedynie w 5 pytaniach poziom wiedzy obu płci był zbliżony ($p > 0,05$).
+
+::: 
 
 ## Zmienna liczbowa i zmienna nominalna
 
